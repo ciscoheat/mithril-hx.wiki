@@ -1,4 +1,4 @@
-Poor MVC. I'd say it right away, it's probably the most misunderstood pattern in the history of computer science. Compared to design patterns like Decorator and Strategy, MVC is an architectural pattern, made to align the computer with the mental model of a user. Let's begin with a visit to the past:
+Poor MVC. I'd say it right away, it's probably the most misunderstood pattern in the history of computer science. Compared to design patterns like Decorator and Strategy, MVC is an architectural pattern, made to align the computer with the mental model of a user. Let's try to understand it again, beginning with a visit to the past:
 
 # A brief history of Patterns
 
