@@ -10,7 +10,7 @@ The result, presented in 1978, was MVC, *[Model-View-Controller](https://en.wiki
 
 ### 80:s
 
-Then came the 80:s, and the engineers started to spend time with what they enjoyed, and that wasn't [end user mental models](http://rosenfeldmedia.com/books/mental-models/), interactions and other "human" stuff. No, it was structure. After some time the architecture, or the *form* of a system relevant for the users, was completely hidden by layers of abstraction. It was like covering a beautiful church in scaffold. The users doesn't understand it, but who cares, it's very organized and flexible!
+Then came the 80:s, and the engineers started to spend time with what they enjoyed, and that wasn't [end user mental models](http://rosenfeldmedia.com/books/mental-models/), interactions and other "human" stuff. No, it was structure. After some time the architecture, or the *form* of a system relevant for the users, was completely hidden by layers of abstraction. It was like covering a beautiful church with scaffolding. The users doesn't understand it (or why), but who cares, it's very organized and flexible!
 
 ### 90:s
 
