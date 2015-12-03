@@ -56,7 +56,7 @@ This is a great example of something being invented because people are more inte
 
 Using the idea that a MVC View is an object, we can pass the relevant Model(s) to the object, and we don't have to invent a concept that confuses the user, or complicates the program. And we'll have a method for rendering the object, in cooperation with our framework of choice. Not too many MVC web frameworks out there that allows us to create Views as objects actually, but [Mithril](http://mithril.js.org/) is a shining exception. It really lets one focus on the system architecture instead of structure. It uses View Models as well, but they aren't a requirement.
 
-# More details (TODO)
+# More details
 
 Those were two very urgent points, now when they're done, let's dive into some more technical things. The following list about the responsibilities of MVC objects, is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/), and I've added some comments.
 
@@ -64,17 +64,20 @@ Those were two very urgent points, now when they're done, let's dive into some m
 
 **- Updates its data at the request of commands from the Controller**
 
-
+A quite straightforward part of the MVC *direct manipulation metaphor* (the sense that end users are actually manipulating objects in memory that reflect the images in their head). The Controller translates and passes on user input to the Model. It could be as simple as updating a single data field, or triggering a more advanced use case that updates several models.
 
 **- Notifies appropriate Views when its state changes**<br>
 **- Can be asked to register/de-register Views**
 
-Some nice progress has been made here for the web: Previously we've been stuck with slow DOM manipulations, which made the above points seem necessary. In modern javascript frameworks like Mithril and React however, using a fast diff algorithm there is no need to register or tell specific Views that something has changed. The framework can be requested to redraw anytime, and the smallest possible DOM modification will be made.
+Some nice progress has been made here for the web: Previously we've been stuck with slow DOM manipulations, which made these two points seem necessary. In modern javascript frameworks like Mithril and React however, using a fast diff algorithm there is no need to register or tell specific Views that something has changed. The framework can be requested to redraw anytime, and the smallest possible DOM modification will be made. This gets rid of the Observer pattern, for example.
 
-## View
+## View (TODO)
 
-- Presents a particular representation of the data to the user
-- Can ask a Model for the current value of data it presents to the user
+**Presents a particular representation of the data to the user**
+**Can ask a Model for the current value of data it presents to the user**
+
+Also quite simple now when we have a View object that either is passed a Model, or is the model itself.
+
 - Can handle its own input
 - Together with the Controller, handles selection
 
