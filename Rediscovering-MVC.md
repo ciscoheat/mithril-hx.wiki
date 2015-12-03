@@ -30,7 +30,7 @@ No wonder people eventually got tired of this mess and tried to find alternative
 
 Let's start by forgetting what we know about MVC from thousands of web articles. Sorry but it's necessary, 99% are based on the "design pattern" view of MVC, the nerd-centric approach. If we want a real way out of the above mess, we have to reconnect to the end-user.
 
-So let's go back to basics, the original MVC documents written by Reenskaug. Could we find some forgotten treasures there? It seems so:
+Instead let's go back to basics, the original MVC documents written by Reenskaug. Could we find some forgotten treasures there? It seems so:
 
 ## 1. A single object can be any combination of M, V and C!
 
