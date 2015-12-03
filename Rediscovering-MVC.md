@@ -14,7 +14,7 @@ Then came the 80:s, and the engineers started to spend time with what they enjoy
 
 ### 90:s
 
-This became the norm, and in the 90:s the ideas from the 70:s were forgotten. Nerds ruled the computer world, and nobody but them had anything to say about software design. Who could even argue? Computers were labeled "complicated", no wonder when the engineers had turned the rules around. The users should now think as the computer was thinking.
+This became the norm, and in the 90:s the ideas from the 70:s were forgotten. Nerds ruled the computer world, and nobody but them had anything to say about software design. Who could even argue? Computers were labeled "complicated", no wonder when the engineers had turned the rules around. The users were now basically controlled by the computer.
 
 ### 00:s
 
@@ -28,7 +28,7 @@ No wonder people eventually got tired of this mess and tried to find alternative
 
 # Correcting some misconceptions
 
-Let's start by forgetting what we know about MVC from thousands of web articles. Sorry but it's necessary, 99% are based on the "design pattern" view of MVC, the nerd-centric approach. If we want a real way out of the above mess, we have to reconnect to the end-user.
+Let's start by forgetting most of what we know about MVC from thousands of web articles. Sorry but it's necessary, 99% are based on the "design pattern" view of MVC, the nerd-centric approach. If we want a real way out of the above mess, we have to reconnect to the end-user.
 
 Instead let's go back to basics, the original MVC documents written by Reenskaug. Could we find some forgotten treasures there? It seems so:
 
@@ -58,27 +58,36 @@ Using the idea that a MVC View is an object, we can pass the relevant Model(s) t
 
 # More details (TODO)
 
-Those were two very urgent points, now when they're done, let's dive deeper into some other things. The following list about the responsibilities of MVC objects, is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/), and I've added some comments.
+Those were two very urgent points, now when they're done, let's dive into some more technical things. The following list about the responsibilities of MVC objects, is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/), and I've added some comments.
 
 ## Model
 
-- Updates its data at the request of commands from the Controller
-- Notifies appropriate Views when its state changes
-- Can be asked to register/de-register Views
+**- Updates its data at the request of commands from the Controller**
 
-View
+
+
+**- Notifies appropriate Views when its state changes**<br>
+**- Can be asked to register/de-register Views**
+
+Some nice progress has been made here for the web: Previously we've been stuck with slow DOM manipulations, which made the above points seem necessary. In modern javascript frameworks like Mithril and React however, using a fast diff algorithm there is no need to register or tell specific Views that something has changed. The framework can be requested to redraw anytime, and the smallest possible DOM modification will be made.
+
+## View
 
 - Presents a particular representation of the data to the user
 - Can ask a Model for the current value of data it presents to the user
 - Can handle its own input
 - Together with the Controller, handles selection
 
-Controller
+## Controller
 
 - Creates and manages Views
 - Handles selection across Views
 - Passes commands to the Model
+
+The commands are the public methods or API endpoints of the Controller. It helps to 
+
 - Handles commands that applies to the entire window
 
-Editor
+## Editor
+
 Useful for web
