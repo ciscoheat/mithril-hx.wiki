@@ -56,11 +56,11 @@ This is a great example of something being invented because people are more inte
 
 Using the idea that a MVC View is an object, we can pass the relevant Model(s) to the object, and we don't have to invent a concept that confuses the user, or complicates the program. And we'll have a method for rendering the object, in cooperation with our framework of choice. Not too many MVC web frameworks out there that allows us to create Views as objects actually, but [Mithril](http://mithril.js.org/) is a shining exception. It really lets one focus on the system architecture instead of structure. It uses View Models as well, but they aren't a requirement.
 
-***
+# More details (TODO)
 
-**Work in progress, TODO:**
+Those were two very urgent points, now when they're done, let's dive deeper into some other things. The following list about the responsibilities of MVC objects, is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/), and I've added some comments.
 
-Model
+## Model
 
 - Updates its data at the request of commands from the Controller
 - Notifies appropriate Views when its state changes
