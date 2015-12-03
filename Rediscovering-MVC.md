@@ -1,0 +1,86 @@
+# A brief history of Patterns
+
+Poor MVC. I'd say it right away, it's probably the most misunderstood pattern in the history of computer science. Compared to design patterns like Decorator and Strategy, MVC is an architectural pattern, made to align the computer with the mental model of a user.
+
+### 70:s
+
+When [Trygve Reenskaug](https://en.wikipedia.org/wiki/Trygve_Reenskaug) started his research back in the 70:s, there were some great ideas going on. No doubt computers were here to stay, and people like [Alan Kay](https://en.wikipedia.org/wiki/Alan_Kay) and [Doug Engelbart](https://en.wikipedia.org/wiki/Douglas_Engelbart) had visions of computers being an extension of the human mind, composed of objects, a concept that humans naturally reason about. So Trygve set out to make a connection between computer data and stuff in the end user's head, trying to make the computer think what the user was thinking.
+
+The result, presented in 1978, was MVC, *[Model-View-Controller](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)*. Based on how humans interprets and manipulates data and information, programs started to become something that even end-users could understand. The computer was now in grasp of any person!
+
+### 80:s
+
+Then came the 80:s, and the engineers started to spend time with what they enjoyed, and that wasn't [end user mental models](http://rosenfeldmedia.com/books/mental-models/), interactions and other "human" stuff. No, it was structure. After some time the architecture, or the *form* of a system relevant for the users, was completely hidden by layers of abstraction. It was like covering a beautiful church in scaffold. The users doesn't understand it, but who cares, it's very organized and flexible!
+
+### 90:s
+
+This became the norm, and in the 90:s the ideas from the 70:s were forgotten. Nerds ruled the computer world, and nobody but them had anything to say about software design. Who could even argue? Computers were labeled "complicated", no wonder when the engineers had turned the rules around. The users should now think as the computer was thinking.
+
+### 00:s
+
+And guess what, in the 00:s they even decided that we shouldn't even think about architecture anymore. Just be Agile! Make the structure so flexible that if any new requirements comes up, we can just add more with almost no cost. If this adding sums up to a mountain of scaffold, well, then another layer of indirection, sorry scaffold, will surely solve it!
+
+Something interesting happened around here, when the web started to grow. MVC was rediscovered as a very useful pattern for websites. But alas, shoehorned into a design pattern. The idea of separation and modularity really had the nerds going excited, like the world was made of Lego and block modules was the best way to build a nice, lively house. Separation was enforced, and the View became a container of HTML, the Controller became not much more than a static class, and the model got the rest of the system, a substantial mix of data and functionality. And the debate started to rage... Fat models? Skinny models? View models? Services? Layers? Mediators? Where to put everything?
+
+### 10:s
+
+No wonder people eventually got tired of this mess and tried to find alternative patterns and solutions (MVVM, MVP, PAC, ...), but blaming MVC for any of this is not fair, as you hopefully understand now. So let's move on from this history lesson and see what we can do to restore MVC to its former glory!
+
+# Correcting some misconceptions
+
+Let's start by forgetting what we know about MVC from thousands of web articles. Sorry but it's necessary, 99% are based on the "design pattern" view of MVC, the nerd-centric approach. If we want a real way out of the above mess, we have to reconnect to the end-user.
+
+So let's go back to basics, the original MVC documents written by Reenskaug. Could we find some forgotten treasures there? It seems so:
+
+## 1. A single object can be any combination of M, V and C!
+
+Reenskaug states in his very human centered document [MVC - Its Past and Present](https://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf) on page 10-11, something completely ignored by countless programmers enforcing separation at all costs:
+
+* In simple cases, the Model, View and Controller roles **may be played by the same object**. Example: A scroll bar.
+* The View and Controller roles may be played by the same object when they are very tightly coupled. Example: A Menu.
+* In the general case, they can be played by three different objects. Example: An object-oriented design modeller.
+
+A shocker to anyone familiar to the most popular MVC web frameworks of today. Visions of reusability and modularity floats out of the window, the goal of any software project worth its name. We must be able to re-use as many components as possible for the next project!
+
+But in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the API is different too. The Models then? Not if you are creating them after the users and Domain experts, they will be different for most customers. So what is the same?
+
+Seems like we're reusing some css and html frameworks, basic libraries, and of course the design patterns that we still hang onto, the more the merrier. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project. 
+
+It seems then, that we can couple objects because they aren't on the either low or abstract level of reusability. Instead we can embrace the coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models.
+
+## 2. The View is an object!
+
+This follows naturally from the previous point, [confirmed recently by Trygve](https://groups.google.com/d/msg/object-composition/glaWzT7yJJY/WlDPe60pTnIJ), but it's still worth emphasizing, because the "web view" idea is so dominating. That idea is that a View is usually HTML, written in a template language and passed to the browser for rendering. Very straightforward, but not as dynamic as the web requirements evolved into. At first people needed to populate the view template with data, but there was no natural place for the data since there were no objects in sight. The template language and framework handled this usually, but after a while the View Model was invented. An object containing the data required for a view template to display correctly.
+
+This is a great example of something being invented because people are more interested in trend and innovation than building on already laid foundations. Maybe it's not as cool, but its solid and useful, like any timeless piece of equipment surviving through the ages.
+
+Using the idea that a MVC View is an object, we can pass the relevant Model(s) to the object, and we don't have to invent an object that confuses the user, or complicates the program. And we'll have a method for rendering the object, in cooperation with our framework of choice. Not too many MVC web frameworks out there that allows us to create Views as objects actually, but [Mithril](http://mithril.js.org/) is a shining exception. It really lets one focus on the system architecture instead of structure.
+
+
+***
+
+
+**Work in progress, TODO:**
+
+Model
+
+- Updates its data at the request of commands from the Controller
+- Notifies appropriate Views when its state changes
+- Can be asked to register/de-register Views
+
+View
+
+- Presents a particular representation of the data to the user
+- Can ask a Model for the current value of data it presents to the user
+- Can handle its own input
+- Together with the Controller, handles selection
+
+Controller
+
+- Creates and manages Views
+- Handles selection across Views
+- Passes commands to the Model
+- Handles commands that applies to the entire window
+
+Editor
+Useful for web
