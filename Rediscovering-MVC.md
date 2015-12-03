@@ -42,7 +42,7 @@ Reenskaug states in his very human centered document [MVC - Its Past and Present
 
 A shocker to anyone familiar to the most popular MVC web frameworks of today. Visions of reusability and modularity floats out of the window, the goal of any software project worth its name. We must be able to re-use as many components as possible for the next project!
 
-But in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the API is different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is the same really?
+But in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the API is different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is reusable really?
 
 Seems like we're reusing css and html frameworks (occasionally), some software libraries, and of course the design patterns that we still hang onto, the more the merrier [sic]. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project. 
 
