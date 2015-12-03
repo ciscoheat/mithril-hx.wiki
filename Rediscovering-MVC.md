@@ -42,11 +42,11 @@ Reenskaug states in his very human centered document [MVC - Its Past and Present
 
 A shocker to anyone familiar to the most popular MVC web frameworks of today. Visions of reusability and modularity floats out of the window, the goal of any software project worth its name. We must be able to re-use as many components as possible for the next project!
 
-But in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the API is different too. The Models then? Not if you are creating them after the users and Domain experts, they will be different for most customers. So what is the same?
+But in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the API is different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is the same really?
 
-Seems like we're reusing some css and html frameworks, basic libraries, and of course the design patterns that we still hang onto, the more the merrier. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project. 
+Seems like we're reusing css and html frameworks (occasionally), some software libraries, and of course the design patterns that we still hang onto, the more the merrier [sic]. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project. 
 
-It seems then, that we can couple objects because they aren't on the either low or abstract level of reusability. Instead we can embrace the coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models.
+It seems then, that we can couple objects because they aren't on the either low or abstract level of re-usability. Instead we can embrace the coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models.
 
 ## 2. The View is an object!
 
