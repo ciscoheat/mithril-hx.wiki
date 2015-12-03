@@ -24,7 +24,7 @@ Something interesting happened around here, when the web started to grow. MVC wa
 
 ### 10:s
 
-No wonder people eventually got tired of this mess and tried to find alternative patterns and solutions (MVVM, MVP, PAC, ...), but blaming MVC for any of this is not fair, as you hopefully understand now. So let's move on from this history lesson and see what we can do to restore MVC to its former glory!
+No wonder people eventually got tired of this mess and tried to find alternative patterns and solutions (MVVM, MVP, PAC, Flux, ...), but blaming MVC for any of this is not fair, as you hopefully understand now. So let's move on from this history lesson and see what we can do to restore MVC to its former glory!
 
 # Correcting some misconceptions
 
