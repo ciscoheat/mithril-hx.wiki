@@ -1,6 +1,6 @@
-# A brief history of Patterns
+Poor MVC. I'd say it right away, it's probably the most misunderstood pattern in the history of computer science. Compared to design patterns like Decorator and Strategy, MVC is an architectural pattern, made to align the computer with the mental model of a user. Let's begin with a visit to the past:
 
-Poor MVC. I'd say it right away, it's probably the most misunderstood pattern in the history of computer science. Compared to design patterns like Decorator and Strategy, MVC is an architectural pattern, made to align the computer with the mental model of a user.
+# A brief history of Patterns
 
 ### 70:s
 
@@ -50,15 +50,13 @@ It seems then, that we can couple objects because they aren't on the either low 
 
 ## 2. The View is an object!
 
-This follows naturally from the previous point, [confirmed recently by Trygve](https://groups.google.com/d/msg/object-composition/glaWzT7yJJY/WlDPe60pTnIJ), but it's still worth emphasizing, because the "web view" idea is so dominating. That idea is that a View is usually HTML, written in a template language and passed to the browser for rendering. Very straightforward, but not as dynamic as the web requirements evolved into. At first people needed to populate the view template with data, but there was no natural place for the data since there were no objects in sight. The template language and framework handled this usually, but after a while the View Model was invented. An object containing the data required for a view template to display correctly.
+This follows naturally from the previous point, [confirmed recently by Trygve](https://groups.google.com/d/msg/object-composition/glaWzT7yJJY/WlDPe60pTnIJ), but it's still worth emphasizing, because the "web view" idea is so dominating. That idea is that a View is usually HTML, written in a template language and passed to the browser for rendering. Very straightforward, but not as dynamic as the web requirements evolved into. At first people needed to populate the view template with data, but there was no natural place for the data since there were no objects in sight. The template language and framework handled this usually, but after a while the *View Model* was invented. An object containing the data required for a view template to display correctly.
 
 This is a great example of something being invented because people are more interested in trend and innovation than building on already laid foundations. Maybe it's not as cool, but its solid and useful, like any timeless piece of equipment surviving through the ages.
 
-Using the idea that a MVC View is an object, we can pass the relevant Model(s) to the object, and we don't have to invent an object that confuses the user, or complicates the program. And we'll have a method for rendering the object, in cooperation with our framework of choice. Not too many MVC web frameworks out there that allows us to create Views as objects actually, but [Mithril](http://mithril.js.org/) is a shining exception. It really lets one focus on the system architecture instead of structure.
-
+Using the idea that a MVC View is an object, we can pass the relevant Model(s) to the object, and we don't have to invent a concept that confuses the user, or complicates the program. And we'll have a method for rendering the object, in cooperation with our framework of choice. Not too many MVC web frameworks out there that allows us to create Views as objects actually, but [Mithril](http://mithril.js.org/) is a shining exception. It really lets one focus on the system architecture instead of structure. It uses View Models as well, but they aren't a requirement.
 
 ***
-
 
 **Work in progress, TODO:**
 
