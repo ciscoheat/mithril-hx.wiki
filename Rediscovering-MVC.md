@@ -36,7 +36,7 @@ Let's start by forgetting most of what we know about MVC from thousands of web a
 
 Instead let's go back to basics, the original MVC documents written by Reenskaug. Could we find some forgotten treasures there? It seems so:
 
-## 1. Any object can be any combinations of M, V and C!
+## 1. Objects can be any combination of M, V and C!
 
 In Reenskaug's very human centered document [MVC - Its Past and Present](https://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf) on page 10-11, there is something ignored by countless programmers who has been enforcing separation at all costs:
 
