@@ -10,7 +10,7 @@ So if you want to expand your view on a very useful and well researched pattern,
 
 When [Trygve Reenskaug](https://en.wikipedia.org/wiki/Trygve_Reenskaug) started his research back in the 70:s, there were some great ideas going on in computer science. No doubt computers were here to stay, and people like [Alan Kay](https://en.wikipedia.org/wiki/Alan_Kay) and [Doug Engelbart](https://en.wikipedia.org/wiki/Douglas_Engelbart) had visions of computers being an extension of the human mind. The computer was supposed to be composed of objects, a concept that humans reasoned about very naturally, and those objects were supposed to communicate with each other, essentially making the objects a recursion on the idea of the computer itself. So Trygve set out to make a connection between computer data and stuff in the end user's head, trying to make the computer think what the user was thinking.
 
-The result, presented in 1978, was MVC, *[Model-View-Controller](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)*. Based on how humans interprets and manipulates data and information, programs started to become something that even end-users could understand. The computer was now in grasp of any person!
+The result, presented in 1978, was MVC, *[Model-View-Controller](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)*. It was based on how humans interprets and manipulates data and information, and it seemed possible for software to take a big step towards object-orientation and user-friendliness. The computer was in grasp of any person!
 
 ### 80:s
 
