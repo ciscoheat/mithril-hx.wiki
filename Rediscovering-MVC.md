@@ -1,4 +1,4 @@
-Poor MVC! It is probably the most misunderstood pattern in the history of computer science. 
+Poor MVC! It is probably the most misunderstood pattern in the history of computer science.
 
 Viewing MVC as simply separation of concerns leads to unnecessarily complicated solutions to simple problems. MVC should instead be approached as an architectural pattern, made to align the computer with the mental model of a user. 
 
@@ -28,7 +28,7 @@ But something interesting happened around here, when the web started to grow rap
 
 ### 10:s
 
-No wonder people eventually got tired of this mess and tried to find alternative patterns and solutions (MVVM, MVP, PAC, Flux, ...), but blaming MVC for any of this is not fair, as you hopefully understand now. So let's move on from this history lesson and see what we can do to restore MVC to its former glory!
+No wonder people eventually got tired of this mess and tried to find alternative patterns and solutions (MVVM, MVP, PAC, MVA, ADR ...), but blaming MVC for any of this is not fair, as you hopefully understand now. So let's move on from this history lesson and see what we can do to restore MVC to its former glory!
 
 # Correcting some misconceptions
 
@@ -36,7 +36,7 @@ Let's start by forgetting most of what we know about MVC from thousands of web a
 
 Instead let's go back to basics, the original MVC documents written by Reenskaug. Could we find some forgotten treasures there? It seems so:
 
-## 1. A single object can be any combination of M, V and C!
+## 1. Any object can be any combinations of M, V and C!
 
 In Reenskaug's very human centered document [MVC - Its Past and Present](https://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf) on page 10-11, there is something ignored by countless programmers who has been enforcing separation at all costs:
 
