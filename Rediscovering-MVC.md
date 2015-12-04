@@ -44,11 +44,11 @@ In Reenskaug's very human centered document [MVC - Its Past and Present](https:/
 * The View and Controller roles may be played by the same object when they are very tightly coupled. Example: A Menu.
 * In the general case, they can be played by three different objects. Example: An object-oriented design modeller.
 
-A shocker to anyone familiar to the most popular MVC web frameworks of today. Visions of reusability and modularity floats out of the window, the goal of any software project worth its name. We must be able to re-use as many components as possible for the next project!
+A shocker to anyone familiar to the most popular MVC web frameworks of today. Visions of reusability and modularity floats out of the window, the goal of any software project worth its name. We must be able to re-use as many classes and components as possible for the next project, right?
 
 But in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the API is different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is reusable really?
 
-Seems like we're reusing css and html frameworks (occasionally), some software libraries, and of course the design patterns that we still hang onto, the more the merrier [sic]. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project. 
+Seems like we're only reusing css and html frameworks (occasionally), some software libraries, and of course the design patterns that we still hang onto, the more the merrier [sic]. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project. 
 
 It seems then, that we can couple objects because they aren't on the low or abstract level of re-usability. Instead we can embrace the coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models.
 
@@ -56,7 +56,7 @@ It seems then, that we can couple objects because they aren't on the low or abst
 
 This follows naturally from the previous point, [confirmed recently by Trygve](https://groups.google.com/d/msg/object-composition/glaWzT7yJJY/WlDPe60pTnIJ), but it's still worth emphasizing, because the "web view" idea is so dominating. That idea is that a View is usually HTML, written in a template language and passed to the browser for rendering. Very straightforward, but not as dynamic as the web requirements evolved into. At first people needed to populate the view template with data, but there was no natural place for the data since there were no objects in sight. The template language and framework handled this usually, but after a while the *View Model* was invented. An object containing the data required for a view template to display correctly.
 
-This is a great example of something being invented because people are more interested in innovation than building on already laid foundations. Maybe it's not as trendy, but its solid and useful, like any timeless piece of equipment surviving through the ages.
+This is a great example of something being invented because people are more interested in innovation than building on already laid foundations. Older stuff isn't as trendy, but it is solid and useful, like any timeless piece of equipment surviving through the ages.
 
 Using the idea that a MVC View is an object, we can pass the relevant Model(s) to the object, and we don't have to invent a concept like a View Model, that confuses the user, or complicates the program. And we can add a method for rendering the object, in cooperation with our framework of choice. Not too many MVC web frameworks out there that allows us to create Views as objects actually, but [Mithril](http://mithril.js.org/) is a shining exception. It really lets one focus on the system architecture instead of structure. It uses View Models as well, but they aren't a requirement.
 
