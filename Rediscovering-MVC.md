@@ -84,7 +84,7 @@ Also quite simple now when we have a View object that either is passed a Model, 
 
 **- Can handle its own input**
 
-In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). It's important to note that the View object can *handle* the input (listening to appropriate events), but not *interpret* them, that's up to the Controller. Of course, that could be the same object, so technically it can interpret input too.
+In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). It's important to note that the View object can *handle* the input (listening to appropriate events), but not *interpret* it, that's up to the Controller. Of course, that could be the same object, so technically it can interpret input too.
 
 **- Together with the Controller, handles selection**
 
