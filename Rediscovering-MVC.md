@@ -73,10 +73,10 @@ Some nice progress has been made here for the web: Previously we've been stuck w
 
 ## View
 
-**- Presents a particular representation of the data to the user**
+**- Presents a particular representation of the data to the user**<br>
 **- Can ask a Model for the current value of data it presents to the user**
 
-Also quite simple now when we have a View object that either is passed a Model, or is the model itself. Just call its methods or access its properties.
+Also quite simple now when we have a View object that either is passed a Model, or is the model itself. Just call its methods or access its properties, and display them appropriately.
 
 **- Can handle its own input**
 
@@ -88,7 +88,7 @@ This one is interesting. From [MVC - Its Past and Present](https://heim.ifi.uio.
 
 > A user selects one or more objects in one of the Views. The selection should appear in all Views where the selected object is visible in order to maintain the object model illusion. [...] *Solution:* Let the selection be the responsibility of an object that knows all the relevant Views.
 
-This responsible object is, guess what? A Controller! This means that the Controller will contain some kind of list and will pass it to the Views it manages. When the list changes, so will the selected objects. The selection input is passed on to this Controller from the Views.
+This responsible object is, guess what? A Controller! This means that the Controller will contain a list and will pass it to the Views it manages. When the list changes, so will the selected objects. The selection input is passed on from the Views to the Controller.
 
 ## Controller (TODO)
 
@@ -96,7 +96,7 @@ This responsible object is, guess what? A Controller! This means that the Contro
 - Handles selection across Views
 - Passes commands to the Model
 
-The commands are the public methods or API endpoints of the Controller. It helps to 
+The commands are the public methods or API endpoints of the Controller.
 
 - Handles commands that applies to the entire window
 
