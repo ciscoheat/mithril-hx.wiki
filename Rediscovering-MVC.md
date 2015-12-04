@@ -1,6 +1,8 @@
 Poor MVC! It is probably the most misunderstood pattern in the history of computer science. 
 
-Viewing MVC as simply separation of concerns leads to unnecessarily complicated solutions to simple problems. MVC should be approached an architectural pattern, made to align the computer with the mental model of a user. So if you want to expand your view on a very useful and well researched pattern, let's try to understand it again, beginning with a visit to the past.
+Viewing MVC as simply separation of concerns leads to unnecessarily complicated solutions to simple problems. MVC should instead be approached as an architectural pattern, made to align the computer with the mental model of a user. 
+
+So if you want to expand your view on a very useful and well researched pattern, let's try to understand it again, beginning with a visit to the past.
 
 # A brief history of Patterns
 
