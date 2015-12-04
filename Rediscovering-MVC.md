@@ -56,19 +56,19 @@ It seems then, that we can couple objects because they aren't on the low or abst
 
 This follows naturally from the previous point, [confirmed recently by Trygve](https://groups.google.com/d/msg/object-composition/glaWzT7yJJY/WlDPe60pTnIJ), but it's still worth emphasizing, because the "web view" idea is so dominating. That idea is that a View is usually HTML, written in a template language and passed to the browser for rendering. Very straightforward, but not as dynamic as the web requirements evolved into. At first people needed to populate the view template with data, but there was no natural place for the data since there were no objects in sight. The template language and framework handled this usually, but after a while the *View Model* was invented. An object containing the data required for a view template to display correctly.
 
-This is a great example of something being invented because people are more interested in trend and innovation than building on already laid foundations. Maybe it's not as cool, but its solid and useful, like any timeless piece of equipment surviving through the ages.
+This is a great example of something being invented because people are more interested in innovation than building on already laid foundations. Maybe it's not as trendy, but its solid and useful, like any timeless piece of equipment surviving through the ages.
 
-Using the idea that a MVC View is an object, we can pass the relevant Model(s) to the object, and we don't have to invent a concept that confuses the user, or complicates the program. And we'll have a method for rendering the object, in cooperation with our framework of choice. Not too many MVC web frameworks out there that allows us to create Views as objects actually, but [Mithril](http://mithril.js.org/) is a shining exception. It really lets one focus on the system architecture instead of structure. It uses View Models as well, but they aren't a requirement.
+Using the idea that a MVC View is an object, we can pass the relevant Model(s) to the object, and we don't have to invent a concept like a View Model, that confuses the user, or complicates the program. And we can add a method for rendering the object, in cooperation with our framework of choice. Not too many MVC web frameworks out there that allows us to create Views as objects actually, but [Mithril](http://mithril.js.org/) is a shining exception. It really lets one focus on the system architecture instead of structure. It uses View Models as well, but they aren't a requirement.
 
 # More details
 
-Those were two very urgent points, now when they're done, let's dive into some more technical things. The following list about the responsibilities of MVC objects is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/) by [James Coplien](https://en.wikipedia.org/wiki/Jim_Coplien), and I've added some comments.
+Those were two very urgent points. Now when they're done, let's dive into more technical things. The following list about the responsibilities of MVC objects is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/) by [James Coplien](https://en.wikipedia.org/wiki/Jim_Coplien), and I've added some comments.
 
 ## Model
 
 **- Updates its data at the request of commands from the Controller**
 
-A quite straightforward part of the MVC *direct manipulation metaphor* (the sense that end users are actually manipulating objects in memory that reflect the images in their head). The Controller translates and passes on user input to the Model. It could be as simple as updating a single data field, or triggering a more advanced use case that updates several models.
+A quite straightforward part of the MVC *direct manipulation metaphor* (the sense that end users are actually manipulating objects in memory that reflect the images in their head). The Controller translates and passes on user input to the Model. It could be as simple as updating a single data field, or triggering a more advanced use case that modifies several models.
 
 **- Notifies appropriate Views when its state changes**<br>
 **- Can be asked to register/de-register Views**
@@ -80,11 +80,11 @@ Some nice progress has been made here for the web: Previously we've been stuck w
 **- Presents a particular representation of the data to the user**<br>
 **- Can ask a Model for the current value of data it presents to the user**
 
-Also quite simple now when we have a View object that either is passed a Model, or is the model itself. Just call its methods or access its properties, and display them appropriately.
+Also quite simple now when we have a View object that either is passed a Model, or is the model itself. Just call the methods of the Model or access its properties, and display them appropriately.
 
 **- Can handle its own input**
 
-In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). It's important here that the View object can *handle* the input (listening to appropriate events), but not *interpret* them, that's up to the Controller. Of course, that could be the same object, so technically it can interpret input too.
+In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). It's important to note that the View object can *handle* the input (listening to appropriate events), but not *interpret* them, that's up to the Controller. Of course, that could be the same object, so technically it can interpret input too.
 
 **- Together with the Controller, handles selection**
 
