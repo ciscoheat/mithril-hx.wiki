@@ -34,7 +34,7 @@ Instead let's go back to basics, the original MVC documents written by Reenskaug
 
 ## 1. A single object can be any combination of M, V and C!
 
-Reenskaug states in his very human centered document [MVC - Its Past and Present](https://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf) on page 10-11, something completely ignored by countless programmers enforcing separation at all costs:
+In Reenskaug's very human centered document [MVC - Its Past and Present](https://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf) on page 10-11, there is something ignored by countless programmers who has been enforcing separation at all costs:
 
 * In simple cases, the Model, View and Controller roles **may be played by the same object**. Example: A scroll bar.
 * The View and Controller roles may be played by the same object when they are very tightly coupled. Example: A Menu.
