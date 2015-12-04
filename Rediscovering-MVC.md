@@ -46,7 +46,7 @@ But in reality, how much of that is true? Are you reusing the Views? Hardly, you
 
 Seems like we're reusing css and html frameworks (occasionally), some software libraries, and of course the design patterns that we still hang onto, the more the merrier [sic]. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project. 
 
-It seems then, that we can couple objects because they aren't on the either low or abstract level of re-usability. Instead we can embrace the coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models.
+It seems then, that we can couple objects because they aren't on the low or abstract level of re-usability. Instead we can embrace the coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models.
 
 ## 2. The View is an object!
 
