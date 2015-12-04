@@ -14,11 +14,11 @@ Then came the 80:s, and the engineers started to spend time with what they enjoy
 
 ### 90:s
 
-This became the norm, and in the 90:s the ideas from the 70:s were forgotten. Nerds ruled the computer world, and nobody but them had anything to say about software design. Who could even argue? Computers were labeled "complicated", no wonder when the engineers had turned the rules around. The users were now basically controlled by the computer.
+The design patterns became the norm, and in the 90:s the ideas from the 70:s were forgotten. Nerds ruled the computer world, and nobody but them had anything to say about software design. Who could even argue? Computers were labeled "complicated", no wonder when the engineers had turned the rules around. The users were now basically controlled by the computer and its programmers, and most systems turned very complex (big structure) or into a mess (bad structure).
 
 ### 00:s
 
-And guess what, in the 00:s they even decided that we shouldn't even think about architecture anymore. Just be Agile! Make the structure so flexible that if any new requirements comes up, we can just add more with almost no cost. If this adding sums up to a mountain of scaffold, well, then another layer of indirection, sorry scaffold, will surely solve it!
+In the 00:s, the actual costs of this structural madness had become an issue, and led to the idea that we shouldn't even consider architecture and planning anymore. Just be Agile! Make the structure so flexible that if any new requirements comes up, we can just add more with almost no cost. If this adding sums up to a mountain of scaffold, well, then another layer of indirection, sorry scaffold, will surely solve it! Gigantic, unmaintainable software projects has been the result of this, and still is.
 
 Something interesting happened around here, when the web started to grow. MVC was rediscovered as a very useful pattern for websites. But alas, shoehorned into a design pattern. The idea of separation and modularity really had the nerds going excited, like the world was made of Lego and block modules was the best way to build a nice, lively house. Separation was enforced, and the View became a container of HTML, the Controller became not much more than a static class, and the model got the rest of the system, a substantial mix of data and functionality. And the debate started to rage... Fat models? Skinny models? View models? Services? Layers? Mediators? Where to put everything?
 
@@ -105,4 +105,3 @@ The commands are the public methods or API endpoints of the Controller.
 Useful for web
 
 # DCI - The MVC complement
-
