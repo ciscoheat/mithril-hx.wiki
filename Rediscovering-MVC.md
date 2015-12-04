@@ -58,7 +58,7 @@ Using the idea that a MVC View is an object, we can pass the relevant Model(s) t
 
 # More details
 
-Those were two very urgent points, now when they're done, let's dive into some more technical things. The following list about the responsibilities of MVC objects, is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/), and I've added some comments.
+Those were two very urgent points, now when they're done, let's dive into some more technical things. The following list about the responsibilities of MVC objects is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/) by [James Coplien](https://en.wikipedia.org/wiki/Jim_Coplien), and I've added some comments.
 
 ## Model
 
@@ -71,17 +71,26 @@ A quite straightforward part of the MVC *direct manipulation metaphor* (the sens
 
 Some nice progress has been made here for the web: Previously we've been stuck with slow DOM manipulations, which made these two points seem necessary. In modern javascript frameworks like Mithril and React however, using a fast diff algorithm there is no need to register or tell specific Views that something has changed. The framework can be requested to redraw anytime, and the smallest possible DOM modification will be made. This gets rid of the Observer pattern, for example.
 
-## View (TODO)
+## View
 
-**Presents a particular representation of the data to the user**
-**Can ask a Model for the current value of data it presents to the user**
+**- Presents a particular representation of the data to the user**
+**- Can ask a Model for the current value of data it presents to the user**
 
-Also quite simple now when we have a View object that either is passed a Model, or is the model itself.
+Also quite simple now when we have a View object that either is passed a Model, or is the model itself. Just call its methods or access its properties.
 
-- Can handle its own input
-- Together with the Controller, handles selection
+**- Can handle its own input**
 
-## Controller
+In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). It's important here that the View object can *handle* the input (listening to appropriate events), but not *interpret* them, that's up to the Controller. Of course, that could be the same object, so technically it can interpret input too.
+
+**- Together with the Controller, handles selection**
+
+This one is interesting. From [MVC - Its Past and Present](https://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf) again, page 13:
+
+> A user selects one or more objects in one of the Views. The selection should appear in all Views where the selected object is visible in order to maintain the object model illusion. [...] *Solution:* Let the selection be the responsibility of an object that knows all the relevant Views.
+
+This responsible object is, guess what? A Controller! This means that the Controller will contain some kind of list and will pass it to the Views it manages. When the list changes, so will the selected objects. The selection input is passed on to this Controller from the Views.
+
+## Controller (TODO)
 
 - Creates and manages Views
 - Handles selection across Views
@@ -94,3 +103,6 @@ The commands are the public methods or API endpoints of the Controller. It helps
 ## Editor
 
 Useful for web
+
+# DCI - The MVC complement
+
