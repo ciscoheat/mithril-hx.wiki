@@ -50,15 +50,19 @@ But in reality, how much of that is true? Are you reusing the Views? Hardly, you
 
 Seems like we're only reusing css and html frameworks (occasionally), some software libraries, and of course the design patterns that we still hang onto, the more the merrier [sic]. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project. 
 
-It seems then, that we can couple MVC objects because they aren't on the proper level of reusability. Instead we can embrace the natural coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models.
+It seems then, that we can couple MVC objects because they aren't on the proper level of reusability. We can actually embrace the natural coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models. That's a step closer towards the Kay object-oriented vision for sure.
 
 ## 2. The View is an object!
 
-This follows naturally from the previous point, [confirmed recently by Trygve](https://groups.google.com/d/msg/object-composition/glaWzT7yJJY/WlDPe60pTnIJ), but it's still worth emphasizing, because the "web view" idea is so dominating. That idea is that a View is usually HTML, written in a template language and passed to the browser for rendering. Very straightforward, but not as dynamic as the web requirements evolved into. At first people needed to populate the view template with data, but there was no natural place for the data since there were no objects in sight. The template language and framework handled this usually, but after a while the *View Model* was invented. An object containing the data required for a view template to display correctly.
+This follows naturally from the previous point, [confirmed recently by Trygve](https://groups.google.com/d/msg/object-composition/glaWzT7yJJY/WlDPe60pTnIJ), but it's still worth emphasizing, because the "web view" idea is so dominating: A View is considered a template, a code snippet written in a specific language, rendered to HTML and passed to the browser. Quite simple to use, but not as dynamic as the web requirements evolved into. First of all the template had to be populated with data, but there was no natural place for the data since there were no objects in sight. The template engine and framework handled this with key-value mappings initially, but after a while the *View Model* was invented. An object containing the data required for a view template to display correctly.
 
 This is a great example of something being invented because people are more interested in innovation than building on already laid foundations. Older stuff isn't as trendy, but it is solid and useful, like any timeless piece of equipment surviving through the ages.
 
-Using the idea that a MVC View is an object, we can pass the relevant Model(s) to the object, and we don't have to invent a concept like a View Model, that confuses the user, or complicates the program. And we can add a method for rendering the object, in cooperation with our framework of choice. Not too many MVC web frameworks out there that allows us to create Views as objects actually, but [Mithril](http://mithril.js.org/) is a shining exception. It really lets one focus on the system architecture instead of structure. It uses View Models as well, but they aren't a requirement.
+Using the idea that a MVC View is an object instead, we can pass the relevant Model(s) directly to the object, in the constructor for example, and we don't have to invent a concept like a View Model that doesn't make sense to the user and/or complicates the program. 
+
+That solves the data part of the View, but what about functionality? Web apps today are quite interactive, but it's not easy, if even possible, to model interaction in a static template snippet. In languages today there isn't a natural location for any functionality that involves a network of communicating objects, but this is a more advanced topic that leads us to [DCI](http://www.artima.com/articles/dci_vision.html), Reenskaugs latest invention... more about it later.
+
+If you agree that the View should be an object, finding a MVC web framework that allows us to create Views as objects isn't that simple actually, but [Mithril](http://mithril.js.org/) is a shining exception. It really lets one focus on the system architecture instead of structure. It uses View Models, but they aren't a requirement.
 
 # More details
 
