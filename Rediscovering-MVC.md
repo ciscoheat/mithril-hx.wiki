@@ -58,7 +58,7 @@ This follows naturally from the previous point, [confirmed recently by Trygve](h
 
 This is a great example of something being invented because people are more interested in innovation than building on already laid foundations. Older stuff isn't as trendy, but it is solid and useful, like any timeless piece of equipment surviving through the ages.
 
-Using the idea that a MVC View is an object instead, we can pass the relevant Model(s) directly to the object, in the constructor for example, and we don't have to invent a concept like a View Model that doesn't make sense to the user and/or complicates the program. 
+Using the idea that a MVC View is an object instead, we can pass the relevant Model(s) directly to the object, in the constructor for example, and we don't have to invent a concept like a View Model that doesn't make sense to the user and/or complicates the program.
 
 That solves the data part of the View, but what about functionality? Web apps today are quite interactive, but it's not easy, if even possible, to model interaction in a static template snippet. Again, objects are a much better fit. 
 
@@ -90,7 +90,7 @@ Also quite simple now when we have a View object that either is passed a Model, 
 
 In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). It's important to note that the View object should *handle* the input (listening to appropriate events), but not *interpret* it, that's up to the Controller. Of course, that could be the same object, so technically it can interpret input too.
 
-Mithril hooks into DOM events to automatically redraw the screen, since most user input results in some visual change. Again very useful to avoid patterns like Observer.
+Mithril monitors specified DOM events to automatically redraw the screen, since most user input results in some visual change. Again very useful to avoid patterns like Observer.
 
 **- Together with the Controller, handles selection**
 
@@ -104,7 +104,7 @@ This responsible object is, as stated, the Controller. This means that the Contr
 
 **- Creates and manages Views**
 
-When Views are objects, a common issue of "parent-child" or "between component" communication is much simplified. When required, the Controller will instantiate the required views and make sure the correct Models are passed to them.
+When Views are objects, a common issue of how to organize "parent-child" or "between component" communication is much simplified. When required, the Controller will instantiate the required views and make sure the correct Models are passed to them.
 
 **- Handles selection across Views**<br>
 
@@ -112,7 +112,13 @@ See the last point in the View section above.
 
 **- Passes commands to the Model**
 
-After interpreting user input passed on from the Views, the Controller sends messages (method calls) to the Models to modify themselves.
+After interpreting user input passed on from the Views, the Controller acts like a traffic cop, directing traffic (method calls) to Models and Views so they can modify themselves.
+
+Reenskaug writes in his "[The original MVC reports](http://folk.uio.no/trygver/2007/MVC_Originals.pdf)":
+
+> A view should never know about user input, such as mouse operations and keystrokes. It should always be possible to write a method in a controller that sends messages to views which exactly reproduce any sequence of user commands.
+
+This is a useful guideline when writing the public API for the objects. Does it reflect the user intentions? And when someone wants to connect to your useful software with other software, will it be a nice and simple process, or feel like it was slapped on as an afterthought?
 
 **- Handles commands that applies to the entire window**
 
