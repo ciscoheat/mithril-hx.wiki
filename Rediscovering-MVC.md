@@ -44,9 +44,9 @@ In Reenskaug's very human centered document [MVC - Its Past and Present](https:/
 * The View and Controller roles may be played by the same object when they are very tightly coupled. Example: A Menu.
 * In the general case, they can be played by three different objects. Example: An object-oriented design modeller.
 
-A shocker to anyone familiar to the most popular MVC web frameworks of today. Visions of reusability and modularity floats out of the window, the goal of any software project worth its name. We must be able to re-use as many classes and components as possible for the next project, right?
+A shocker to anyone familiar to the most popular MVC web frameworks of today. What about reusability and modularity, the goal of any software project worth its name. We must be able to re-use as many classes and components as possible for the next project, right?
 
-But in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the API is different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is reusable really?
+Well, in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the API is different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is reusable really?
 
 Seems like we're only reusing css and html frameworks (occasionally), some software libraries, and of course the design patterns that we still hang onto, the more the merrier [sic]. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project. 
 
@@ -60,9 +60,9 @@ This is a great example of something being invented because people are more inte
 
 Using the idea that a MVC View is an object instead, we can pass the relevant Model(s) directly to the object, in the constructor for example, and we don't have to invent a concept like a View Model that doesn't make sense to the user and/or complicates the program. 
 
-That solves the data part of the View, but what about functionality? Web apps today are quite interactive, but it's not easy, if even possible, to model interaction in a static template snippet. In languages today there isn't a natural location for any functionality that involves a network of communicating objects, but this is a more advanced topic that leads us to [DCI](http://www.artima.com/articles/dci_vision.html), Reenskaugs latest invention... more about it later.
+That solves the data part of the View, but what about functionality? Web apps today are quite interactive, but it's not easy, if even possible, to model interaction in a static template snippet. Again, objects are a much better fit. 
 
-If you agree that the View should be an object, finding a MVC web framework that allows us to create Views as objects isn't that simple actually, but [Mithril](http://mithril.js.org/) is a shining exception. It really lets one focus on the system architecture instead of structure. It uses View Models, but they aren't a requirement.
+Now, if you agree that the View should be an object, finding a MVC web framework that allows us to create Views as objects isn't that simple actually. [Mithril](http://mithril.js.org/) is a shining exception however. It really lets one focus on the system architecture instead of structure. It uses View Models, but they aren't a requirement.
 
 # More details
 
@@ -113,3 +113,5 @@ The commands are the public methods or API endpoints of the Controller.
 Useful for web
 
 # DCI - The MVC complement
+
+In languages today there aren't a natural location for functionality that involves a network of communicating objects. This is a topic that leads us to [DCI](http://www.artima.com/articles/dci_vision.html), Reenskaugs latest invention. It is a new paradigm in system architecture, designed as a complement to MVC. As with any paradigms it cannot be understood with help of the old paradigm, so it takes some effort, but is really worth the time. It will make you a better programmer, guaranteed. The official DCI webpage is simple but informative: [http://fulloo.info/](http://fulloo.info/)
