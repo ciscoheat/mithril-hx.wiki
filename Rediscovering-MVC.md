@@ -128,4 +128,4 @@ Now when you know about the human side of MVC, I hope it will become a great hel
 
 If you want to dive even deeper in system architecture: In languages today there aren't a natural location for functionality that involves a network of communicating objects. This is a topic that leads us to [DCI](http://www.artima.com/articles/dci_vision.html), Reenskaugs latest invention. 
 
-It is a new paradigm in system architecture, designed as a complement to MVC. As with any paradigms it cannot be understood with help of the old paradigm, so it takes some effort, but is really worth the time. It will make you a better programmer, guaranteed. The official DCI webpage is simple but informative: [http://fulloo.info/](http://fulloo.info/)
+It is a new paradigm in system architecture, designed as a complement to MVC. As with any paradigms it cannot be understood with help of the old paradigm, so it takes some effort, but is really worth the time. It will make you a better programmer, guaranteed. The official DCI webpage is simple but informative: [http://fulloo.info/](http://fulloo.info/) with a thorough FAQ. Enjoy!
