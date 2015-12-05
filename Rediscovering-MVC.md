@@ -24,7 +24,7 @@ The design patterns became the norm, and in the 90:s the human ideas from the 70
 
 In the 00:s, after the Dot-com bubble, the actual costs of this big structural mess had become a real issue. This led to the idea that we shouldn't even consider architecture and planning anymore. Just be Agile! Make the structure so flexible that if any new requirements comes up, we can just add more with almost no cost. If this adding sums up to a mountain of scaffold, well, then another layer of indirection/scaffold will surely solve it! Then introduce unit testing that will effectively double the code base, (how Agile is that?) and not much have changed really.
 
-But something interesting happened around here, when the web started to grow rapidly. MVC was rediscovered as a very useful pattern for websites. But alas, shoehorned into a design pattern. The idea of separation and modularity was more popular than ever, like the world was made of Lego and block modules was the best way to build a nice, lively house. Separation was enforced, and the View became a container of HTML, the Controller became not much more than a static class, and the model got the rest of the system, a substantial mix of data and functionality. And the debate started to rage... Fat models? Skinny models? View models? Services? Layers? Mediators? Where to put everything?
+But something interesting happened around here, when the web started to grow rapidly. MVC was rediscovered as a very useful pattern for websites. But alas, shoehorned into a design pattern. The idea of separation and modularity was more popular than ever, like the world was made of Lego and block modules was the best way to build a nice, lively house. Separation was enforced, and the View became a container of HTML, the Controller became not much more than a static class, and the model got the rest of the system, a substantial mix of data and functionality. And the debate started to rage... Fat models? Skinny models? View models? Fat Controllers? Services? Layers? Mediators? Where to put everything?
 
 ### 10:s
 
@@ -88,7 +88,9 @@ Also quite simple now when we have a View object that either is passed a Model, 
 
 **- Can handle its own input**
 
-In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). It's important to note that the View object can *handle* the input (listening to appropriate events), but not *interpret* it, that's up to the Controller. Of course, that could be the same object, so technically it can interpret input too.
+In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). It's important to note that the View object should *handle* the input (listening to appropriate events), but not *interpret* it, that's up to the Controller. Of course, that could be the same object, so technically it can interpret input too.
+
+Mithril hooks into DOM events to automatically redraw the screen, since most user input results in some visual change. Again very useful to avoid patterns like Observer.
 
 **- Together with the Controller, handles selection**
 
@@ -96,22 +98,34 @@ This one is interesting. From [MVC - Its Past and Present](https://heim.ifi.uio.
 
 > A user selects one or more objects in one of the Views. The selection should appear in all Views where the selected object is visible in order to maintain the object model illusion. [...] *Solution:* Let the selection be the responsibility of an object that knows all the relevant Views.
 
-This responsible object is, guess what? A Controller! This means that the Controller will contain a list and will pass it to the Views it manages. When the list changes, so will the selected objects. The selection input is passed on from the Views to the Controller.
+This responsible object is, as stated, the Controller. This means that the Controller will contain a list and will pass it to the Views it manages. When the list changes, so will the Views displaying the selected objects. The selection input is passed on from the Views to the Controller.
 
-## Controller (TODO)
+## Controller
 
-- Creates and manages Views
-- Handles selection across Views
-- Passes commands to the Model
+**- Creates and manages Views**
 
-The commands are the public methods or API endpoints of the Controller.
+When Views are objects, a common issue of "parent-child" or "between component" communication is much simplified. When required, the Controller will instantiate the required views and make sure the correct Models are passed to them.
 
-- Handles commands that applies to the entire window
+**- Handles selection across Views**<br>
+
+See the last point in the View section above.
+
+**- Passes commands to the Model**
+
+After interpreting user input passed on from the Views, the Controller sends messages (method calls) to the Models to modify themselves.
+
+**- Handles commands that applies to the entire window**
+
+*Todo*
 
 ## Editor
 
-Useful for web
+*Todo*
 
 # DCI - The MVC complement
 
-In languages today there aren't a natural location for functionality that involves a network of communicating objects. This is a topic that leads us to [DCI](http://www.artima.com/articles/dci_vision.html), Reenskaugs latest invention. It is a new paradigm in system architecture, designed as a complement to MVC. As with any paradigms it cannot be understood with help of the old paradigm, so it takes some effort, but is really worth the time. It will make you a better programmer, guaranteed. The official DCI webpage is simple but informative: [http://fulloo.info/](http://fulloo.info/)
+Now when you know about the human side of MVC, I hope it will become a great help in your future system design!
+
+If you want to dive even deeper in system architecture: In languages today there aren't a natural location for functionality that involves a network of communicating objects. This is a topic that leads us to [DCI](http://www.artima.com/articles/dci_vision.html), Reenskaugs latest invention. 
+
+It is a new paradigm in system architecture, designed as a complement to MVC. As with any paradigms it cannot be understood with help of the old paradigm, so it takes some effort, but is really worth the time. It will make you a better programmer, guaranteed. The official DCI webpage is simple but informative: [http://fulloo.info/](http://fulloo.info/)
