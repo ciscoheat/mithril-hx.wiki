@@ -126,7 +126,7 @@ Having an overarching Controller for the whole window already exists in many MVC
 
 # The User
 
-I hope you can now see and understand the composition of a system using MVC. Objects are playing the role of M, V and C, each object containing other objects that exists and communicates according to the mental model of the User. To signify how important the last part is, Reenskaug and Coplien have [improved the name of the pattern](http://www.artima.com/articles/dci_vision.html) to *MVC-U*, finally including the *User*, the most important part of the system. It is, after all, not only for ourselves but mostly for others we code.
+I hope you can now see and understand the composition of a system using MVC. Objects are playing the role of M, V and C, any of those containing other objects that exists and communicates according to the mental model of the User. To signify how important the last part is, Reenskaug and Coplien have [improved the name of the pattern](http://www.artima.com/articles/dci_vision.html) to *MVC-U*, finally including the *User*, the most important part of the system. It is, after all, not only for ourselves but mostly for others we code.
 
 # DCI - The MVC complement
 
