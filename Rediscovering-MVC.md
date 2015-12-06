@@ -1,6 +1,6 @@
 Poor MVC! It is probably the most misunderstood pattern in the history of computer science.
 
-Viewing MVC as simply separation of concerns leads to unnecessarily complicated solutions to simple problems. MVC should instead be approached as an architectural pattern, made to align the computer with the mental model of a user. 
+Why? Viewing MVC as simply separation of concerns leads to unnecessarily complicated solutions to simple problems. MVC should instead be approached as an architectural pattern, made to align the computer with the mental model of a user. 
 
 So if you want to expand your view on a very useful and well researched pattern, let's try to understand it again, beginning with a visit to the past.
 
@@ -118,15 +118,17 @@ Reenskaug writes in his "[The original MVC reports](http://folk.uio.no/trygver/2
 
 > A view should never know about user input, such as mouse operations and keystrokes. It should always be possible to write a method in a controller that sends messages to views which exactly reproduce any sequence of user commands.
 
-This is a useful guideline when writing the public API for the objects. Does it reflect the user intentions? And when someone wants to connect to your useful software with other software, will it be a nice and simple process, or feel like it was slapped on as an afterthought?
+This is a useful guideline when writing the public interface/API for the objects. Does it reflect the way the user thinks about the system? And when someone wants to connect to your useful software with other software, will it be an intuitive process, or will it feel like that feature was slapped on as an afterthought?
 
 **- Handles commands that applies to the entire window**
 
-*Todo*
+Having an overarching Controller for the whole window already exists in many MVC frameworks. It's usually called a Router, and now when we allow it to be any combination of M, V and C, its usefulness increases.
 
 ## Editor
 
-*Todo*
+# The User
+
+I hope you can now see the composition of a system using MVC. Objects are playing the role of M, V and C, each object containing other objects that exists and communicates according to the mental model of the User. This is also the reason Reenskaug and Coplien has [improved the name of the pattern](http://www.artima.com/articles/dci_vision.html) to *MVC-U*, finally including the *User*, the most important part of the system.
 
 # DCI - The MVC complement
 
