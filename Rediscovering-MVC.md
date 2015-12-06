@@ -10,7 +10,7 @@ So if you want to expand your view on a very useful and well researched pattern,
 
 When [Trygve Reenskaug](https://en.wikipedia.org/wiki/Trygve_Reenskaug) started his research back in the 70:s, there were some great ideas going on in computer science. No doubt computers were here to stay, and people like [Alan Kay](https://en.wikipedia.org/wiki/Alan_Kay) and [Doug Engelbart](https://en.wikipedia.org/wiki/Douglas_Engelbart) had visions of computers being an extension of the human mind. The computer was supposed to be composed of objects, a concept that humans reasoned about very naturally, and those objects were supposed to communicate with each other, essentially making the objects a recursion on the idea of the computer itself. So Trygve set out to make a connection between computer data and stuff in the end user's head, trying to make the computer think what the user was thinking.
 
-The result, presented in 1978, was MVC, *[Model-View-Controller](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)*. It was based on how humans interprets and manipulates data and information, and it seemed possible for software to take a big step towards object-orientation and user-friendliness. The computer was in grasp of any person!
+The result, conceived in 1978, was MVC, *[Model-View-Controller](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)*. It was based on how humans interprets and manipulates data and information, and it seemed possible for software to take a big step towards object-orientation and user-friendliness. The computer was in grasp of any person!
 
 ### 80:s
 
@@ -124,11 +124,9 @@ This is a useful guideline when writing the public interface/API for the objects
 
 Having an overarching Controller for the whole window already exists in many MVC frameworks. It's usually called a Router, and now when we allow it to be any combination of M, V and C, its usefulness increases.
 
-## Editor
-
 # The User
 
-I hope you can now see the composition of a system using MVC. Objects are playing the role of M, V and C, each object containing other objects that exists and communicates according to the mental model of the User. This is also the reason Reenskaug and Coplien has [improved the name of the pattern](http://www.artima.com/articles/dci_vision.html) to *MVC-U*, finally including the *User*, the most important part of the system.
+I hope you can now see and understand the composition of a system using MVC. Objects are playing the role of M, V and C, each object containing other objects that exists and communicates according to the mental model of the User. To signify how important the last part is, Reenskaug and Coplien have [improved the name of the pattern](http://www.artima.com/articles/dci_vision.html) to *MVC-U*, finally including the *User*, the most important part of the system. It is, after all, not only for ourselves but mostly for others we code.
 
 # DCI - The MVC complement
 
