@@ -130,13 +130,13 @@ I hope you can now see and understand the composition of a system using MVC. Obj
 
 # DCI - The MVC complement
 
-If you want to dive even deeper in system architecture: In languages today there isn't a natural location for functionality that involves a network of communicating objects. This is a topic that leads us to [DCI](http://www.artima.com/articles/dci_vision.html), Reenskaugs latest invention.
+If you want to dive even deeper in system architecture: In languages today there isn't a natural location for functionality that involves a network of communicating objects. This is a topic that leads us to DCI, Reenskaugs latest invention.
 
-It is a new paradigm in system architecture, designed as a complement to MVC. Quoting from the article:
+It is a new paradigm in system architecture, designed as a complement to MVC. Quoting from the introductory article [The DCI Architecture](http://www.artima.com/articles/dci_vision.html):
 
 > The MVC framework makes it possible for the user to reason about what the system is: the thinking part of the user cognitive model. But there is little in object orientation, and really nothing in MVC, that helps the developer capture doing in the code. The developer doesn't have a place where he or she can look to reason about end user behavioral requirements.
 
-As with any paradigms it cannot be understood with help of the old paradigm, so it takes some effort, but is really worth the time. It will make you a better programmer, guaranteed. The official DCI webpage is simple but informative: [http://fulloo.info/](http://fulloo.info/) and has a thorough FAQ. Enjoy!
+As with any paradigms it cannot be understood with help of the old paradigm, so it takes some effort, but is really worth the time. It will make you a better programmer, guaranteed. The official DCI webpage at [http://fulloo.info/](http://fulloo.info/) is simple but informative, and has a thorough FAQ. Enjoy!
 
 # The End
 
