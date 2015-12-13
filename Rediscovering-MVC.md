@@ -14,7 +14,7 @@ The result, conceived in 1978, was MVC, Model-View-Controller. It was based on h
 
 ### 80:s
 
-Then came the 80:s, and the engineers started to spend time with what they enjoyed, and that wasn't end user [mental models](http://rosenfeldmedia.com/books/mental-models/), interactions, user interfaces and other "human" stuff. No, it was structure. After some time the actual architecture, or the *form* of a system relevant for the users, was completely hidden by layers of abstraction in the form of [software design patterns](https://en.wikipedia.org/wiki/Software_design_pattern), the so-called "GoF patterns". Abstract, decoupled and reusable, it was like covering a beautiful church with scaffolding. The users don't understand it (or why), but it's very organized, just like the engineers wants it!
+Then came the 80:s, and the engineers started to spend time with what they enjoyed, and that wasn't end user [mental models](http://rosenfeldmedia.com/books/mental-models/), interactions, user interfaces and other "human" stuff. No, it was structure. After some time the actual architecture, or the *form* of a system relevant for the users, was completely hidden by layers of abstraction in the form of [software design patterns](https://en.wikipedia.org/wiki/Software_design_pattern), the so-called "[GoF patterns](https://en.wikipedia.org/wiki/Design_Patterns)". Abstract, decoupled and reusable, it was like covering a beautiful church with scaffolding. The users don't understand it (or why), but it's very organized, just like the engineers wants it!
 
 ### 90:s
 
@@ -34,31 +34,39 @@ No wonder people eventually got tired of this mess and tried to find alternative
 
 Let's start by forgetting most of what we know about MVC from thousands of web articles. Sorry but it's necessary, 99% are based on the "design pattern" view of MVC, the nerd-centric approach. If we want a real way out of the above mess, we have to reconnect to the end-user.
 
-Instead let's go back to basics, the original MVC documents written by Reenskaug. Could we find some forgotten treasures there? It seems so:
+## Mental models
+
+A [mental model](https://en.wikipedia.org/wiki/Mental_model) is "an explanation of someone's thought process about how something works in the real world." This is what Reenskaug had in mind with MVC:
+
+> We have the *User's mental model*, where the View is a bridge between the Model and the User. The user observes the Model through the View and gives input through the View to the Model, experiencing an illusion of working directly with his or her information (the Model). This means that the Views appear to communicate directly with the Model. The illusion can only be upheld if all Views are synchronized to always show the current Model. How this is done is an implementation detail.
+
+> The fundamental idea for the *programmer's mental model* was to separate the computer representation of the user's mental information model (the Model) from the parts of the program that facilitate the user observing and editing selected aspects of it, the Views. Views are created and coordinated by a Controller. Any actual message flow will be acceptable as long as it upholds the user's mental model.
+
+This is very welcome information that helps correct some misconceptions. What else can we find? In Reenskaug's human centered document [MVC - Its Past and Present](https://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf), it is shown how MVC works as a pattern language, and there we'll make some other discoveries:
 
 ## 1. Objects can be any combination of M, V and C!
 
-In Reenskaug's very human centered document [MVC - Its Past and Present](https://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf) on page 10-11, there is something ignored by countless programmers who has been enforcing separation at all costs:
+In *MVC - Its Past and Present* on page 10-11, there is something ignored by countless programmers who have been enforcing separation at all costs:
 
 * In simple cases, the Model, View and Controller roles **may be played by the same object**. Example: A scroll bar.
 * The View and Controller roles may be played by the same object when they are very tightly coupled. Example: A Menu.
 * In the general case, they can be played by three different objects. Example: An object-oriented design modeller.
 
-A shocker to anyone familiar to the most popular MVC web frameworks of today. What about reusability and modularity, the goal of any software project worth its name. We must be able to re-use as many classes and components as possible for the next project, right?
+A shocker to anyone familiar to the most popular MVC web frameworks of today. What about reusability and modularity, the goal of any software project worth its name? We must be able to re-use as many classes and components as possible for the next project, right?
 
-Well, in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the API is different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is reusable really?
+Well, in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the URLs and the API is different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is reusable really?
 
-Seems like we're only reusing css and html frameworks (occasionally), some software libraries, and of course the design patterns that we still hang onto, the more the merrier [sic]. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project. 
+It seems like we're only reusing css and html frameworks (occasionally), some software libraries, and of course the GoF patterns that we still hang onto, the more the merrier. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project.
 
-It seems then, that we can couple MVC objects because they aren't on the proper level of reusability. We can actually embrace the natural coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models. That's a step closer towards the Kay object-oriented vision for sure.
+This means that we *can* couple MVC objects because they aren't on the actual level of being reusable. We should rather embrace the natural coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models. That's a step closer towards the Kay object-oriented vision for sure.
 
 ## 2. The View is an object!
 
-This follows naturally from the previous point, [confirmed recently by Trygve](https://groups.google.com/d/msg/object-composition/glaWzT7yJJY/WlDPe60pTnIJ), but it's still worth emphasizing, because the "web view" idea is so dominating: A View is considered a template, a code snippet written in a specific language, rendered to HTML and passed to the browser. Quite simple to use, but not as dynamic as the web requirements evolved into. First of all the template had to be populated with data, but there was no natural place for the data since there were no objects in sight. The template engine and framework handled this with key-value mappings initially, but after a while the *View Model* was invented. An object containing the data required for a view template to display correctly.
+This follows naturally from the previous point, [confirmed recently by Trygve](https://groups.google.com/d/msg/object-composition/glaWzT7yJJY/WlDPe60pTnIJ), but it's still worth emphasizing, because the "web view" idea is so dominating: A "View" in web apps is considered a template, a code snippet written in a specific language, rendered to HTML and passed to the browser. Quite simple to use, but not as dynamic as the web requirements are today. First of all the template had to be populated with data, but there was no natural place for the data since there were no objects in sight. The template engine and framework handled this with key-value mappings initially, but after a while the *View Model* was invented. An object containing the data required for a view template to display correctly.
 
 This is a great example of something being invented because people are more interested in innovation than building on already laid foundations. Older stuff isn't as trendy, but it is solid and useful, like any timeless piece of equipment surviving through the ages.
 
-Using the idea that a MVC View is an object instead, we can pass the relevant Model(s) directly to the object, in the constructor for example, and we don't have to invent a concept like a View Model that doesn't make sense to the user and/or complicates the program.
+If we instead use the idea that a MVC View is an object, we can pass the relevant Model(s) directly to the object, in the constructor for example, and we don't have to invent a concept like a View Model, that doesn't make sense to the user and/or complicates the program.
 
 That solves the data part of the View, but what about functionality? Web apps today are quite interactive, but it's not easy, if even possible, to model interaction in a static template snippet. Again, objects are a much better fit. 
 
@@ -66,13 +74,13 @@ Now, if you agree that the View should be an object, finding a MVC web framework
 
 # More details
 
-Those were two very urgent points. Now when they're done, let's dive into more technical things. The following list about the responsibilities of MVC objects is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/) by [James Coplien](https://en.wikipedia.org/wiki/Jim_Coplien), and I've added some comments.
+Those were some quite urgent points. Now when they're done, let's dive into more technical things. The following list about the responsibilities of MVC objects is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/) by [James Coplien](https://en.wikipedia.org/wiki/Jim_Coplien), and I've added some comments.
 
 ## Model
 
 **- Updates its data at the request of commands from the Controller**
 
-A quite straightforward part of the MVC *direct manipulation metaphor* (the sense that end users are actually manipulating objects in memory that reflect the images in their head). The Controller translates and passes on user input to the Model. It could be as simple as updating a single data field, or triggering a more advanced use case that modifies several models.
+This has been corrected since the book was published. Most user input comes in through the View, which will usually pass the input on to its Model, if the implementation allows.
 
 **- Notifies appropriate Views when its state changes**<br>
 **- Can be asked to register/de-register Views**
