@@ -62,11 +62,11 @@ This means that we *can* couple MVC objects because they aren't on the actual le
 
 ## 2. The View is an object!
 
-This follows naturally from the previous point, [confirmed recently by Trygve](https://groups.google.com/d/msg/object-composition/glaWzT7yJJY/WlDPe60pTnIJ), but it's still worth emphasizing, because the "web view" idea is so dominating: A "View" in web apps is considered a template, a code snippet written in a specific language, rendered to HTML and passed to the browser. Quite simple to use, but not as dynamic as the web requirements are today. First of all the template had to be populated with data, but there was no natural place for the data since there were no objects in sight. The template engine and framework handled this with key-value mappings initially, but after a while the *View Model* was invented. An object containing the data required for a view template to display correctly.
+This follows from the previous point, [confirmed recently by Trygve](https://groups.google.com/d/msg/object-composition/glaWzT7yJJY/WlDPe60pTnIJ), but it's still worth emphasizing because the "web view" idea is so dominating: A "View" in web apps is considered a template, a code snippet written in a special language, rendered to HTML and passed to the browser. Quite simple to use, but not as dynamic as web requirements are today. In early, static sites the template had to be populated with data, but there was no natural place for the data since there were no objects in sight. The template engine and framework handled this with key-value mappings initially, but after a while the *View Model* was invented. An object containing the data required for a view template to display correctly.
 
 This is a great example of something being invented because people are more interested in innovation than building on already laid foundations. Older stuff isn't as trendy, but it is solid and useful, like any timeless piece of equipment surviving through the ages.
 
-If we instead use the idea that a MVC View is an object, we can pass the relevant Model(s) directly to the object, in the constructor for example, and we don't have to invent a concept like a View Model, that doesn't make sense to the user and/or complicates the program.
+If we instead apply the idea that a MVC View is an object, we can pass the relevant Model directly to the object, in the constructor for example, and we don't have to invent a concept like a View Model, that doesn't make sense to the user and/or complicates the program.
 
 That solves the data part of the View, but what about functionality? Web apps today are quite interactive, but it's not easy, if even possible, to model interaction in a static template snippet. Again, objects are a much better fit. 
 
@@ -93,6 +93,12 @@ Some nice progress has been made here for the web: Previously we've been stuck w
 **- Can ask a Model for the current value of data it presents to the user**
 
 Quite simple now when we have a View object that either is passed a Model, or is the model itself. Just ask the Model for the data and display it appropriately.
+
+Regarding the relationship between Models and Views, both Reenskaug and Coplien states that **"a given view canonically has a single Model"**. Reenskaug continues:
+
+> Other Views can have other Models. The subview structure could reflect the model structure, or it may merely keep things together that belong together
+
+> Let a View play two roles: Let it be manged by its Controller in the usual manner and, at the same time, be (sub)Controller that manages a number of subviews.
 
 **- Can handle its own input**
 
