@@ -1,8 +1,8 @@
-Poor MVC! It is probably the most misunderstood pattern in the history of computer science.
+Poor MVC! It is probably the most misunderstood "pattern" in the history of computer science.
 
-Why? Viewing MVC as simply separation of concerns leads to unnecessarily complicated solutions to simple problems. MVC should instead be approached as an architectural pattern, made to align the computer with the mental model of a user. 
+Why? Viewing MVC as simply separation of concerns leads to unnecessarily complicated solutions to simple problems. MVC is much richer than a single pattern - it is a *pattern language*, created to align the computer and the programmer with the mental model of the end user.
 
-So if you want to expand your view on a very useful and well researched pattern, let's try to understand it again, beginning with a visit to the past.
+So if you want to expand your view on a very useful and well researched pattern language, let's try to understand it again, beginning with a visit to the past.
 
 # A brief history of Patterns
 
@@ -10,19 +10,19 @@ So if you want to expand your view on a very useful and well researched pattern,
 
 When [Trygve Reenskaug](https://en.wikipedia.org/wiki/Trygve_Reenskaug) started his research back in the 70:s, there were some great ideas going on in computer science. No doubt computers were here to stay, and people like [Alan Kay](https://en.wikipedia.org/wiki/Alan_Kay) and [Doug Engelbart](https://en.wikipedia.org/wiki/Douglas_Engelbart) had visions of computers being an extension of the human mind. The computer was supposed to be composed of objects, a concept that humans reasoned about very naturally, and those objects were supposed to communicate with each other, essentially making the objects a recursion on the idea of the computer itself. So Trygve set out to make a connection between computer data and stuff in the end user's head, trying to make the computer think what the user was thinking.
 
-The result, conceived in 1978, was MVC, *[Model-View-Controller](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)*. It was based on how humans interprets and manipulates data and information, and it seemed possible for software to take a big step towards object-orientation and user-friendliness. The computer was in grasp of any person!
+The result, conceived in 1978, was MVC, Model-View-Controller. It was based on how humans interprets and manipulates data and information, and it seemed possible for software to take a big step towards object-orientation and user-friendliness. The computer was in grasp of any person!
 
 ### 80:s
 
-Then came the 80:s, and the engineers started to spend time with what they enjoyed, and that wasn't end user [mental models](http://rosenfeldmedia.com/books/mental-models/), interactions, user interfaces and other "human" stuff. No, it was structure. After some time the actual architecture, or the *form* of a system relevant for the users, was completely hidden by layers of abstraction in the form of [software design patterns](https://en.wikipedia.org/wiki/Software_design_pattern). It was like covering a beautiful church with scaffolding. The users don't understand it (or why), but it's very organized and flexible, just like the engineers wants it!
+Then came the 80:s, and the engineers started to spend time with what they enjoyed, and that wasn't end user [mental models](http://rosenfeldmedia.com/books/mental-models/), interactions, user interfaces and other "human" stuff. No, it was structure. After some time the actual architecture, or the *form* of a system relevant for the users, was completely hidden by layers of abstraction in the form of [software design patterns](https://en.wikipedia.org/wiki/Software_design_pattern), the so-called "GoF patterns". Abstract, decoupled and reusable, it was like covering a beautiful church with scaffolding. The users don't understand it (or why), but it's very organized, just like the engineers wants it!
 
 ### 90:s
 
-The design patterns became the norm, and in the 90:s the human ideas from the 70:s were forgotten. Nerds ruled the computer world, and nobody but them had anything to say about software design. Who could even argue? Computers were considered very complicated, no wonder when the engineers had turned the rules around. The users were basically controlled by the computer and its programmers, and most systems turned very complex (big structure) or into a mess (bad structure).
+The GoF patterns became the norm, and in the 90:s the human ideas from the 70:s were forgotten. Nerds ruled the computer world, and nobody else had anything to say about software design. Who could even argue? Computers were considered very complicated, no wonder when the engineers had turned the rules around. The users were basically controlled by the computer and its programmers, and most systems turned very complex (big structure) or into a mess (bad structure).
 
 ### 00:s
 
-In the 00:s, after the Dot-com bubble, the actual costs of this big structural mess had become a real issue. This led to the idea that we shouldn't even consider architecture and planning anymore. Just be Agile! Make the structure so flexible that if any new requirements comes up, we can just add more with almost no cost. If this adding sums up to a mountain of scaffold, well, then another layer of indirection/scaffold will surely solve it! Then introduce unit testing that will effectively double the code base, (how Agile is that?) and not much have changed really.
+In the 00:s, after the Dot-com bubble, the actual costs of this structural mess had become a real issue. This led to the idea that we shouldn't even consider architecture and planning anymore. Just be Agile! Make the structure so flexible that if any new requirements comes up, we can just add more with almost no cost. If this adding sums up to a mountain of scaffold, well, then another layer of indirection/scaffold will surely solve it! Then introduce unit testing that will effectively double the code base, (how Agile is that?) and not much have changed really.
 
 But something interesting happened around here, when the web started to grow rapidly. MVC was rediscovered as a very useful pattern for websites. But alas, shoehorned into a design pattern. The idea of separation and modularity was more popular than ever, like the world was made of Lego and block modules was the best way to build a nice, lively house. Separation was enforced, and the View became a container of HTML, the Controller became not much more than a static class, and the model got the rest of the system, a substantial mix of data and functionality. And the debate started to rage... Fat models? Skinny models? View models? Fat Controllers? Services? Layers? Mediators? Where to put everything?
 
