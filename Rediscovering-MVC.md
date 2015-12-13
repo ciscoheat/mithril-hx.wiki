@@ -96,9 +96,7 @@ This is quite simple now that we have a View object that either is passed a Mode
 
 Regarding the relationship between Models and Views, Reenskaug and Coplien agrees that **"a given view canonically has a single Model"**. Reenskaug continues:
 
-> Other Views can have other Models. The subview structure could reflect the model structure, or it may merely keep things together that belong together
-
-> Let a View play two roles: Let it be manged by its Controller in the usual manner and, at the same time, be (sub)Controller that manages a number of subviews.
+> Other Views can have other Models. The subview structure could reflect the model structure, or it may merely keep things together that belong together in the user's tasks.
 
 **- Can handle its own input**
 
@@ -120,7 +118,9 @@ A useful analogy for the Controller is that it acts like a traffic cop, directin
 
 **- Creates and manages Views**
 
-When Views are objects, a common issue of how to organize "parent-child" or "between component" communication is much simplified. The Controller will instantiate the required views and make sure the correct Models are passed to them.
+When Views are objects, a common issue of how to organize "parent-child" or "between component" communication is much simplified. The Controller will instantiate the required views and make sure the correct Models are passed to them. A quick illuminating note from Reenskaug:
+
+> Let a View play two roles: Let it be manged by its Controller in the usual manner and, at the same time, be (sub)Controller that manages a number of subviews.
 
 **- Handles selection across Views**<br>
 
