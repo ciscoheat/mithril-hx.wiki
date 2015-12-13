@@ -22,9 +22,9 @@ The GoF patterns became the norm, and in the 90:s the human ideas from the 70:s 
 
 ### 00:s
 
-In the 00:s, after the Dot-com bubble, the actual costs of this structural mess had become a real issue. This led to the idea that we shouldn't even consider architecture and planning anymore. Just be Agile! Make the structure so flexible that if any new requirements comes up, we can just add more with almost no cost. If this adding sums up to a mountain of scaffold, well, then another layer of indirection/scaffold will surely solve it! Then introduce unit testing that will effectively double the code base, (how Agile is that?) and not much have changed really.
+In the 00:s, after the Dot-com bubble, the actual costs of this structural mess had become a real issue. This led to the idea that we shouldn't even consider architecture and planning anymore. Just be Agile! Make the structure so flexible that if any new requirements comes up, we can just add more with almost no cost. If this adding sums up to a mountain of scaffold, well, then another layer of indirection/scaffold will surely solve it! Then introduce unit testing, a very[[1](http://www.rbcs-us.com/documents/Why-Most-Unit-Testing-is-Waste.pdf)] wasteful[[2](http://www.rbcs-us.com/documents/Segue.pdf)] testing method that will effectively double the code base, (how Agile is that?) and not much have changed really.
 
-But something interesting happened around here, when the web started to grow rapidly. MVC was rediscovered as a very useful pattern for websites. But alas, shoehorned into a design pattern. The idea of separation and modularity was more popular than ever, like the world was made of Lego and block modules was the best way to build a nice, lively house. Separation was enforced, and the View became a container of HTML, the Controller became not much more than a static class, and the model got the rest of the system, a substantial mix of data and functionality. And the debate started to rage... Fat models? Skinny models? View models? Fat Controllers? Services? Layers? Mediators? Where to put everything?
+But something interesting happened around here, when the web started to grow rapidly. MVC was rediscovered as a useful pattern for websites. But alas, shoehorned into a design pattern. The idea of separation and modularity was more popular than ever, like the world was made of Lego and block modules was the best way to build a nice, lively house. Separation was enforced, and the View became a container of HTML, the Controller became not much more than a static class, and the model got the rest of the system, a substantial mix of data and functionality. And the debate started to rage... Fat models? Skinny models? View models? Fat Controllers? Services? Layers? Mediators? Where to put everything?
 
 ### 10:s
 
@@ -42,7 +42,7 @@ A [mental model](https://en.wikipedia.org/wiki/Mental_model) is "an explanation 
 
 > The fundamental idea for the *programmer's mental model* was to separate the computer representation of the user's mental information model (the Model) from the parts of the program that facilitate the user observing and editing selected aspects of it, the Views. Views are created and coordinated by a Controller. Any actual message flow will be acceptable as long as it upholds the user's mental model.
 
-This is very welcome information that helps correct some misconceptions. What else can we find? In Reenskaug's human centered document [MVC - Its Past and Present](https://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf), it is shown how MVC works as a pattern language, and there we'll make some other discoveries:
+This is very welcome information that helps correct some misconceptions about MVC. What else can we find? In Reenskaug's human centered document [MVC - Its Past and Present](https://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf), it is shown how MVC works as a pattern language, and there we'll make some other discoveries:
 
 ## 1. Objects can be any combination of M, V and C!
 
@@ -74,13 +74,13 @@ Now, if you agree that the View should be an object, finding a MVC web framework
 
 # More details
 
-Those were some quite urgent points. Now when they're done, let's dive into more technical things. The following list about the responsibilities of MVC objects is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/) by [James Coplien](https://en.wikipedia.org/wiki/Jim_Coplien), and I've added some comments.
+Those were some urgent points. Now when they're done, let's get into details, focusing on web development. The following list about the responsibilities of MVC objects is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/) by [James Coplien](https://en.wikipedia.org/wiki/Jim_Coplien), and I've added some comments.
 
 ## Model
 
 **- Updates its data at the request of commands from the Controller**
 
-This has been corrected since the book was published. Most user input comes in through the View, which will usually pass the input on to its Model, if the implementation allows.
+This has been corrected since the book was published. Most user input comes in through the View, which will usually pass the input on to its Model, if the implementation allows. For modern web apps, most objects are in memory in the browser, so it's no problem to let the View talk to the Model directly, since the View is coupled to the Model data anyway.
 
 **- Notifies appropriate Views when its state changes**<br>
 **- Can be asked to register/de-register Views**
@@ -92,11 +92,11 @@ Some nice progress has been made here for the web: Previously we've been stuck w
 **- Presents a particular representation of the data to the user**<br>
 **- Can ask a Model for the current value of data it presents to the user**
 
-Also quite simple now when we have a View object that either is passed a Model, or is the model itself. Just call the methods of the Model or access its properties, and display them appropriately.
+Quite simple now when we have a View object that either is passed a Model, or is the model itself. Just ask the Model for the data and display it appropriately.
 
 **- Can handle its own input**
 
-In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). It's important to note that the View object should *handle* the input (listening to appropriate events), but not *interpret* it, that's up to the Controller. Of course, that could be the same object, so technically it can interpret input too.
+In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). A View can handle some of its own input (e.g., a text input field can handle all local text processing - backspaces, line kills, etc.) only to send the data to the Model when an ENTER key is pressed or a button is pushed - but that's kind of an optimization. The important is that the end users should feel as though they are interacting directly with the Model. That completes the link from the end user mind to the program and back.
 
 Mithril monitors specified DOM events to automatically redraw the screen, since most user input results in some visual change. Again very useful to avoid patterns like Observer.
 
@@ -110,9 +110,11 @@ This responsible object is, as stated, the Controller. This means that the Contr
 
 ## Controller
 
+A useful analogy for the Controller is that it acts like a traffic cop, directing traffic (method calls) to Models and Views so they can modify themselves. It has the following responsibilities:
+
 **- Creates and manages Views**
 
-When Views are objects, a common issue of how to organize "parent-child" or "between component" communication is much simplified. When required, the Controller will instantiate the required views and make sure the correct Models are passed to them.
+When Views are objects, a common issue of how to organize "parent-child" or "between component" communication is much simplified. The Controller will instantiate the required views and make sure the correct Models are passed to them.
 
 **- Handles selection across Views**<br>
 
@@ -120,13 +122,13 @@ See the last point in the View section above.
 
 **- Passes commands to the Model**
 
-After interpreting user input passed on from the Views, the Controller acts like a traffic cop, directing traffic (method calls) to Models and Views so they can modify themselves.
+This has also been corrected. Since the Views talks directly to the Model when possible, it's not required to pass any commands through the Controller. It could be required if the Controller is the only way in the framework to send requests to the server, but that's also an implementation detail.
 
-Reenskaug writes in his "[The original MVC reports](http://folk.uio.no/trygver/2007/MVC_Originals.pdf)":
+Commands are further discussed in *The original MVC reports*:
 
 > A view should never know about user input, such as mouse operations and keystrokes. It should always be possible to write a method in a controller that sends messages to views which exactly reproduce any sequence of user commands.
 
-This is a useful guideline when writing the public interface/API for the objects. Does it reflect the way the user thinks about the system? And when someone wants to connect to your useful software with other software, will it be an intuitive process, or will it feel like that feature was slapped on as an afterthought?
+This has been confirmed by Reenskaug as too close to a particular implementation. So even though the View can handle input in the browser, it is still a useful guideline when writing the public interface/API for the MVC objects. Do they reflect the way the user thinks about the system? And when someone wants to connect to your useful software with other software, will it be an intuitive process, or will it feel like that feature was slapped on as an afterthought?
 
 **- Handles commands that applies to the entire window**
 
@@ -146,6 +148,12 @@ It is a new paradigm in system architecture, designed as a complement to MVC. Qu
 
 As with any paradigms it cannot be understood with help of the old paradigm, so it takes some effort, but is really worth the time. It will make you a better programmer, guaranteed. The official DCI webpage at [http://fulloo.info/](http://fulloo.info/) is simple but informative, and has a thorough FAQ. Enjoy!
 
-# The End
+# A final note
+
+Reenskaug writes in a mail:
+
+> It is important to realize that these reports reflect an idea and a particular implementation. They are not a final answer where every sentence can be taken as normative.
+
+A humble acknowledgement that things will be different in various system, and in the future. If we strive towards simplicity and focus on the end user, the above ideas should in any case get us closer to a better way to write useful software, I'm quite certain of that!
 
 Now when you know more about the human side of MVC, I hope it will become a great help in your future system design! Thanks for reading!
