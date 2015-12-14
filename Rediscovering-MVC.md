@@ -94,7 +94,7 @@ Some nice progress has been made here for the web: Previously we've been stuck w
 
 This is quite simple now that we have a View object that either is passed a Model, or is the model itself. Just ask the Model for the data and display it appropriately.
 
-Regarding the relationship between Models and Views, Reenskaug and Coplien agrees that **"a given view canonically has a single Model"**. Reenskaug continues:
+Regarding the relationship between Models and Views, Reenskaug and Coplien agrees that *"a given view canonically has a single Model."* Reenskaug continues:
 
 > Other Views can have other Models. The subview structure could reflect the model structure, or it may merely keep things together that belong together in the user's tasks.
 
