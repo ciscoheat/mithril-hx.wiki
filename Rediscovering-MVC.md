@@ -54,9 +54,9 @@ In *MVC - Its Past and Present* on page 10-11, there is something ignored by cou
 
 A shocker to anyone familiar to the most popular MVC web frameworks of today. What about reusability and modularity, the goal of any software project worth its name? We must be able to re-use as many classes and components as possible for the next project, right?
 
-Well, in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the URLs and the API is different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is reusable really?
+Well, in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the URLs and the API are different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is reusable really?
 
-It seems like we're only reusing css and html frameworks (occasionally), some software libraries, and of course the GoF patterns that we still hang onto. Those things are quite low-level. On a higher level, we're want to create things (objects) relevant to the user, and they are very specific for each project.
+It seems like we're only reusing css and html frameworks (occasionally), some software libraries, and of course the GoF patterns that we still hang onto. Those things are quite low-level. On a higher level, we want to create things (objects) relevant to the user, and they are very specific for each project.
 
 This means that we *can* couple MVC objects because they aren't on the actual level of being reusable. We should rather embrace the natural coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models. That's a step closer towards the Kay object-oriented vision for sure.
 
