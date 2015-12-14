@@ -100,7 +100,9 @@ Regarding the relationship between Models and Views, Reenskaug and Coplien agree
 
 **- Can handle its own input**
 
-In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). A View can handle some of its own input (e.g., a text input field can handle all local text processing - backspaces, line kills, etc.) only to send the data to the Model when an ENTER key is pressed or a button is pushed - but that's kind of an optimization. The important is that the end users should feel as though they are interacting directly with the Model. That completes the link from the end user mind to the program and back.
+In web applications, the View object is usually the point of user interaction, through [DOM events](https://en.wikipedia.org/wiki/DOM_events). Quoting Coplien here: 
+
+> A View can handle some of its own input (e.g., a text input field can handle all local text processing - backspaces, line kills, etc.) only to send the data to the Model when an ENTER key is pressed or a button is pushed - but that's kind of an optimization. The important is that the end users should feel as though they are interacting directly with the Model. That completes the link from the end user mind to the program and back.
 
 Mithril monitors specified DOM events to automatically redraw the screen, since most user input results in some visual change. Again very useful to avoid patterns like Observer.
 
