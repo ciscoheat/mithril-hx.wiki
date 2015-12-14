@@ -120,7 +120,7 @@ A useful analogy for the Controller is that it acts like a traffic cop, directin
 
 **- Creates and manages Views**
 
-When Views are objects, a common issue of how to organize "parent-child" or "between component" communication is much simplified. The Controller will instantiate the required views and make sure the correct Models are passed to them. A quick illuminating note from Reenskaug:
+When Views are objects, a common issue of how to organize "parent-child" or "between component" communication is much simplified. The Controller will instantiate the required views and make sure the correct Models are passed to them. An illuminating note from Reenskaug:
 
 > Let a View play two roles: Let it be manged by its Controller in the usual manner and, at the same time, be (sub)Controller that manages a number of subviews.
 
