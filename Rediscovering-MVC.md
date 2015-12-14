@@ -136,7 +136,7 @@ Commands are further discussed in *The original MVC reports*:
 
 > A view should never know about user input, such as mouse operations and keystrokes. It should always be possible to write a method in a controller that sends messages to views which exactly reproduce any sequence of user commands.
 
-This has been confirmed by Reenskaug as too close to a particular implementation. So even though the View can handle input in the browser, it is still a useful guideline when writing the public interface/API for the MVC objects. Do they reflect the way the user thinks about the system? And when someone wants to connect to your useful software with other software, will it be an intuitive process, or will it feel like that feature was slapped on as an afterthought?
+This has been confirmed by Reenskaug as implementation-specific, not a general rule. But even though the View can handle input in the browser, the last part is still a useful guideline when writing the public interface/API for the MVC objects. Do they reflect the way the user thinks about the system? And when someone wants to connect to your useful software with other software, will it be an intuitive process, or will it feel like that feature was slapped on as an afterthought?
 
 **- Handles commands that applies to the entire window**
 
