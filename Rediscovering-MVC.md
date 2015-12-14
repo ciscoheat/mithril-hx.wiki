@@ -74,7 +74,7 @@ Now, if you agree that the View should be an object, finding a MVC web framework
 
 # More details
 
-Those were some urgent points. Now when they're done, let's get into details, focusing on web development. The following list about the responsibilities of MVC objects is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/) by [James Coplien](https://en.wikipedia.org/wiki/Jim_Coplien), and I've added some comments.
+Those were some urgent points. Now let's get into more details, focusing on web development. The following list about the responsibilities of MVC objects is taken from the excellent book [Lean Architecture](http://www.leansoftwarearchitecture.com/) by [James Coplien](https://en.wikipedia.org/wiki/Jim_Coplien), and I've added some comments.
 
 ## Model
 
