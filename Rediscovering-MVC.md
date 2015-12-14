@@ -148,7 +148,7 @@ I hope you can now see and understand the composition of a system using MVC. Obj
 
 # DCI - The MVC complement
 
-If you want to dive even deeper in system architecture: In languages today there isn't a natural location for functionality that involves a network of communicating objects. This is a topic that leads us to DCI, Reenskaugs latest invention.
+If you want to dive even deeper in system architecture: In languages today there isn't a natural location for functionality that involves a network of communicating objects. This is a topic that leads us to DCI, Reenskaugs latest invention, co-authored by Coplien.
 
 It is a new paradigm in system architecture, designed as a complement to MVC. Quoting from the introductory article [The DCI Architecture](http://www.artima.com/articles/dci_vision.html):
 
