@@ -80,7 +80,7 @@ Those were some urgent points. Now let's get into more details, focusing on web 
 
 **- Updates its data at the request of commands from the Controller**
 
-This has been corrected since the book was published. Most user input comes in through the View, which will usually pass the input on to its Model, if the implementation allows. For modern web apps, most objects are in memory in the browser, so it's no problem to let the View talk to the Model directly, since the View is coupled to the Model data anyway.
+This has been corrected since the book was published. Most user input comes in through the View, which will usually pass the input on to its Model, if the implementation allows. For modern web apps, objects are in memory in the browser, so it's no problem to let the View talk to the Model directly, since the View is coupled to the Model data anyway.
 
 **- Notifies appropriate Views when its state changes**<br>
 **- Can be asked to register/de-register Views**
