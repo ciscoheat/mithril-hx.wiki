@@ -42,7 +42,7 @@ A [mental model](https://en.wikipedia.org/wiki/Mental_model) is "an explanation 
 
 > The fundamental idea for the *programmer's mental model* was to separate the computer representation of the user's mental information model (the Model) from the parts of the program that facilitate the user observing and editing selected aspects of it, the Views. Views are created and coordinated by a Controller. Any actual message flow will be acceptable as long as it upholds the user's mental model.
 
-This is very welcome information that helps correct some misconceptions about MVC. What else can we find? In Reenskaug's human centered document [MVC - Its Past and Present](https://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf), it is shown how MVC works as a pattern language, and there we'll make some other discoveries:
+This is very welcome information that helps correct some misconceptions about MVC. What else can we find? In Reenskaug's human centered document [MVC - Its Past and Present](http://folk.uio.no/trygver/2003/javazone-jaoo/MVC_pattern.pdf), it is shown how MVC works as a pattern language, and there we'll make some other discoveries:
 
 ## 1. Objects can be any combination of M, V and C!
 
