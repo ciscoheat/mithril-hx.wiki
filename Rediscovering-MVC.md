@@ -56,7 +56,7 @@ A shocker to anyone familiar to the most popular MVC web frameworks of today. Wh
 
 Well, in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the URLs and the API are different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is reusable really?
 
-It seems like we're only reusing css and html frameworks (occasionally), some general-purpose libraries, and of course the GoF patterns that we still hang onto. Those things are quite low-level. On a higher level, we want to create things (objects) relevant to the user, and they are very specific for each project.
+It seems that we're only reusing css and html frameworks (occasionally!), some general-purpose libraries, and the GoF patterns that we still hang onto. Those things are quite low-level. On a higher level, we want to create things (objects) relevant to the user, and they are very specific for each project.
 
 This means that we *can* couple MVC objects because they aren't on the actual level of being reusable. We should rather embrace the natural coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models. That's a step closer towards the Kay object-oriented vision for sure.
 
@@ -66,7 +66,7 @@ This follows from the previous point, [confirmed recently by Trygve](https://gro
 
 This is a great example of something being invented because people are more interested in innovation than building on already laid foundations. Older stuff isn't as trendy, but it is solid and useful, like any timeless piece of equipment surviving through the ages.
 
-If we instead apply the idea that a MVC View is an object, we can pass the relevant Model directly to the object, in the constructor for example, and we don't have to invent a concept like a View Model, that doesn't make sense to the user and/or complicates the program.
+If we instead apply the idea that a MVC View is an object, we can pass the relevant Model directly to that object, in the constructor for example, and we don't have to invent a concept like a View Model, that doesn't make sense to the user and/or complicates the program.
 
 That solves the data part of the View, but what about functionality? Web apps today are quite interactive, but it's not easy, if even possible, to model interaction in a static template snippet. Again, objects are a much better fit. 
 
