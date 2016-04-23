@@ -56,7 +56,7 @@ A shocker to anyone familiar to the most popular MVC web frameworks of today. Wh
 
 Well, in reality, how much of that is true? Are you reusing the Views? Hardly, your next web site will look quite different. The Controllers? Nope, the URLs and the API are different too. The Models then? Not if you are creating them according to the knowledge and terminology of users and Domain experts, they will be different for most customers. So what is reusable really?
 
-It seems that we're only reusing css and html frameworks (occasionally!), some general-purpose libraries, and the GoF patterns that we still hang onto. Those things are quite low-level. On a higher level, we want to create things (objects) relevant to the user, and they are very specific for each project.
+It seems that we're only reusing css and html frameworks (occasionally!), some general-purpose libraries, and the GoF patterns that we still hang onto, [but maybe shouldn't](http://stackoverflow.com/a/24664544/70894). Those things are quite low-level. On a higher level, we want to create things (objects) relevant to the user, and they are very specific for each project.
 
 This means that we *can* couple MVC objects because they aren't on the actual level of being reusable. We should rather embrace the natural coupling to create small, efficient objects that are easy to understand, using terms based on the end-user mental models. That's a step closer towards the Kay object-oriented vision for sure.
 
