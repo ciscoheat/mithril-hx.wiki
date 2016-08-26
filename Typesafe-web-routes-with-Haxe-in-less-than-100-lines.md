@@ -135,3 +135,66 @@ import Routes.callRoute as callRoute;
 var result = haxe.Http.requestUrl(callRoute("customer", customer.id));
 ```
 
+Great, routes can now be defined and called! But they can actually be called before defined, or not defined/called at all on the client. So we need some initialization for the `definedRoutes` and `calledRoutes` vars. That would also be a good place for listening to the "compilation finished" event.
+
+```haxe
+	#if macro
+	static var isInit = false;
+
+	static function init() {
+		isInit = true;
+		definedRoutes = new RouteList();
+		calledRoutes = new RouteCalls();
+		Context.onAfterGenerate(testCalledRoutes);
+	}
+	#end
+
+	macro public static function defineRoute(route : String) : Expr {
+		if (!isInit) init();
+		// ...
+	}
+
+	macro public static function callRoute(values : Array<Expr>) : Expr {
+		if (!isInit) init();
+		// ...
+	}
+```
+
+Now we're prepared for the final step, verifying the routes. This will be quite simple because we have a simple data format (arrays of strings). A problem is however, how to verify this on the client when the routes are defined on the server?
+
+Haxe's serialization feature comes in handy here. We can check if there are no routes defined, and then load a file containing the routes, unserializing them for testing. This is a very fast I/O operation, opening a file with just a few routes, so there will be no performance issue. This is what it will look like:
+
+```haxe
+static function testCalledRoutes() {
+	var file = 'routes.txt';
+	// Load routes if they haven't been defined, else save the current routes
+	// this enables the class to work on both server and client.
+	if(definedRoutes.length == 0)
+		definedRoutes = cast Unserializer.run(File.getContent(file));
+	else {
+		// We're on the server, save the routes to file
+		File.saveContent(file, Serializer.run(definedRoutes));
+	}
+```
+
+This assumes that your client and server project is located in the same directory, which makes sense if they are sharing data objects and other code. If they aren't, test for it and change the file path.
+
+All that's left now is to check if the called routes matches the defined routes.
+
+```haxe
+static function testCalledRoutes() {
+	// ...continued
+
+	var joinedRoutes = definedRoutes.map(function(a) return a.join('/'));
+		
+	for (pos in calledRoutes.keys()) {
+		var route = calledRoutes.get(pos);
+		var matched = joinedRoutes.has(route.join('/'));
+			
+		if (!matched)
+			Context.error('Route not found', Context.makePosition(pos));
+	}
+}
+```
+
+Thanks to the simple data format, we can just join the arrays and test if they match. If there is no match, we use `Context.error` to halt compilation and show the position where the problematic route is located.
