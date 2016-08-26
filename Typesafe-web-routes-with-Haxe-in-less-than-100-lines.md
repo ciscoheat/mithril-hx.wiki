@@ -13,13 +13,13 @@ Take web routes for example. Usually defined as strings, and a bit hard to keep 
 
 They are defined on the server, and called upon in the client through ajax requests, redirects or normal link clicks. A mistype or forgetting about a change can bring the system down, and having unit tests for every route combination is, as we know, [wasteful](http://rbcs-us.com/documents/Why-Most-Unit-Testing-is-Waste.pdf).
 
-Haxe and macros to the rescue! A route is quite simple in essence. A slash-segmented string with constant values and parameters, some optional. As an array, it may be expressed as:
+Haxe and macros to the rescue! A route is quite simple in its essence. A slash-segmented string with constant values and parameters, some optional. As an array, it may be expressed as:
 
 ```haxe
 ['customer', ':id', 'orders']
 ```
 
-Now if we call a route in a similar way...
+Now if we can call a route in a similar way...
 
 ```haxe
 ['customer', customer.id, 'orders']
@@ -68,9 +68,9 @@ class Routes
 }
 ```
 
-This method transforms a route string to an array of segments. Constants are stored as-is, but parameters (segments starting with a colon) cannot be checked since they can contain any value, so they are left blank to signify "any value". Finally optional segments are included by shortening the route list for each optional parameter, and the string is just passed through to the compiler with `return macro $v{route}`.
+This method transforms a route string to an array of segments. Constant strings are stored as-is, but parameters (segments starting with a colon) cannot be checked since they can contain any value, so they are left blank to signify "any value". Finally optional segments are included by shortening the route list for each optional parameter, and the string is just passed through to the compiler with `return macro $v{route}`.
 
-The routes are stored in a macro-only, static `RouteList` var. This is what we will compare the called routes against when compilation is finished. 
+The routes are stored in a static `RouteList` var. This is what we will compare against when compilation is finished. 
 
 This can now be used, for example if you're making an app with Node/Express, to define routes with a very small modification:
 
@@ -135,7 +135,14 @@ import Routes.callRoute as callRoute;
 var result = haxe.Http.requestUrl(callRoute("customer", customer.id));
 ```
 
-Great, routes can now be defined and called! But they can actually be called before defined, or not defined/called at all on the client. So we need some initialization for the `definedRoutes` and `calledRoutes` vars. That would also be a good place for listening to the "compilation finished" event.
+A little note about `callRoute` is that even though it takes an `Array<Expr>`, you cannot "prepare" the route beforehand, in a variable for example. This is because the macro only see the expression that you pass directly into the method. So this doesn't work:
+
+```haxe
+var route = ["customer", customer.id];
+var result = haxe.Http.requestUrl(callRoute(route)); // A constant, not the actual route array!
+```
+
+But this aside, routes can now be defined and called! They can actually be called before defined however, or not defined/called at all on the client. So we need some initialization for the `definedRoutes` and `calledRoutes` vars. That would also be a good place for listening to the "compilation finished" event.
 
 ```haxe
 	#if macro
@@ -160,7 +167,7 @@ Great, routes can now be defined and called! But they can actually be called bef
 	}
 ```
 
-Now we're prepared for the final step, verifying the routes. This will be quite simple because we have a simple data format (arrays of strings). A problem is however, how to verify this on the client when the routes are defined on the server?
+We're now prepared for the final step, verifying the routes. This will be quite simple because we have a simple data format (arrays of strings). A problem is however, how to verify this on the client when the routes are defined on the server?
 
 Haxe's serialization feature comes in handy here. We can check if there are no routes defined, and then load a file containing the routes, unserializing them for testing. This is a very fast I/O operation, opening a file with just a few routes, so there will be no performance issue. This is what it will look like:
 
@@ -199,6 +206,6 @@ static function testCalledRoutes() {
 
 Thanks to the simple data format, we can just join the arrays and test if they match. If there is no match, we use `Context.error` to halt compilation and show the position where the problematic route is located.
 
-That's it, and it only became 85 lines of code, including a few comments. It cannot be told enough how powerful and expressive macros in Haxe are.
+That's it, and it only became 85 lines of code, including a few comments. It cannot be said enough how powerful and expressive macros in Haxe are.
 
 Full code gist here: https://gist.github.com/ciscoheat/6b95e09f851b28ea3db9dc87314cca9f
