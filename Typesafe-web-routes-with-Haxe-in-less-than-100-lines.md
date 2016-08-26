@@ -198,3 +198,7 @@ static function testCalledRoutes() {
 ```
 
 Thanks to the simple data format, we can just join the arrays and test if they match. If there is no match, we use `Context.error` to halt compilation and show the position where the problematic route is located.
+
+That's it, and including a few comments it only clocked in at 85 lines of code. It cannot be told enough how powerful and expressive macros in Haxe are.
+
+Code gist here: https://gist.github.com/ciscoheat/6b95e09f851b28ea3db9dc87314cca9f
