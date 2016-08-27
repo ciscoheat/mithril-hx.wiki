@@ -29,7 +29,7 @@ Now if we can call a route in a similar way...
 
 ## Defining the routes
 
-We'd still like to keep the string route format, to keep the programmers happy. Fortunately with macros, we can parse the string and split it, building up a list for each defined route. Let's start a class for that:
+We'd still like to keep the convenient string route format, the programmers will be happy for that. Fortunately with macros, we can parse the string and split it, building up a list for each defined route. Let's start a class for that:
 
 ```haxe
 #if macro
@@ -68,7 +68,7 @@ class Routes
 }
 ```
 
-This method transforms a route string to an array of segments. Constant strings are stored as-is, but parameters (segments starting with a colon) cannot be checked since they can contain any value, so they are left blank to signify "any value". Finally, optional segments are included by shortening the route list for each optional parameter. The string is returned to the compiler in its original form with `return macro $v{route}`.
+This method transforms a route string to an array of segments. Constant segments are stored as-is, but parameters (segments starting with a colon) cannot be checked since they can contain any value, so they are left blank to signify "any value". Finally, optional segments are included by shortening the route list for each optional parameter. The string is returned to the compiler in its original form with `return macro $v{route}`.
 
 The routes are stored in a static `RouteList` var. This is what we will compare against when compilation is finished. 
 
@@ -86,7 +86,7 @@ app.get(route('/customer/:id/orders'), function(req, res) {
 });
 ```
 
-The macro will simply parse the route, add it to the list for checking later, and return the string with no modifications.
+The macro will simply parse the routes and add them to the list for checking later, and return the string with no modifications.
 
 ## Calling routes
 
@@ -133,7 +133,8 @@ It's similar to the `defineRoute` method, but in the end it will transform the a
 Now the client http request will be written as:
 
 ```haxe
-import Routes.callRoute as callRoute;
+import Routes.callRoute;
+import mithril.M;
 
 var result = haxe.Http.requestUrl(callRoute("customer", customer.id));
 
@@ -148,7 +149,7 @@ M.request({
 
 ## Initializing
 
-Another slight issue is that depending on the compilation order, routes can actually be called before they are defined, or not defined/called at all on the client. So we need some initialization for the `definedRoutes` and `calledRoutes` vars. That would also be a good place for listening to the "compilation finished" event.
+Another slight issue is that depending on the compilation order, routes can actually be called before they are defined, or not defined/called at all on the client. So we need some lazy initialization for the `definedRoutes` and `calledRoutes` vars. That would also be a good place for listening to the "compilation finished" event.
 
 ```haxe
 	#if macro
