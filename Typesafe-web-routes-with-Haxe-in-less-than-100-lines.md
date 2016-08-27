@@ -148,7 +148,7 @@ M.request({
 
 ## Initializing
 
-Another slight issue is that depending on the compilation order, routes can actually be called before defined however, or not defined/called at all on the client. So we need some initialization for the `definedRoutes` and `calledRoutes` vars. That would also be a good place for listening to the "compilation finished" event.
+Another slight issue is that depending on the compilation order, routes can actually be called before they are defined, or not defined/called at all on the client. So we need some initialization for the `definedRoutes` and `calledRoutes` vars. That would also be a good place for listening to the "compilation finished" event.
 
 ```haxe
 	#if macro
@@ -177,17 +177,18 @@ Another slight issue is that depending on the compilation order, routes can actu
 
 We're now prepared for the final step, verifying the routes. This will be quite simple because we have a simple data format (arrays of strings). A problem is however, how to verify this on the client when the routes are defined on the server?
 
-Haxe's serialization feature comes in handy here. We can check if there are no routes defined, and then load a file containing the routes, unserializing them for testing. This is a very fast I/O operation, opening a file with just a few routes, so there will be no performance issue. This is what it will look like:
+Haxe's serialization feature comes in handy here. We can check if there are no routes defined, and then load a file containing the routes. This is a very fast operation, reading a file and unserializing it, so there will be no performance issue. This is what it will look like:
 
 ```haxe
 static function testCalledRoutes() {
 	var file = 'routes.txt';
 	// Load routes if they haven't been defined, else save the current routes
 	// this enables the class to work on both server and client.
-	if(definedRoutes.length == 0)
+	if(definedRoutes.length == 0) {
+		// No routes defined, we're on client. Load the file.
 		definedRoutes = cast Unserializer.run(File.getContent(file));
-	else {
-		// We're on the server, save the routes to file
+	} else {
+		// We're on the server, save the routes to file.
 		File.saveContent(file, Serializer.run(definedRoutes));
 	}
 ```
