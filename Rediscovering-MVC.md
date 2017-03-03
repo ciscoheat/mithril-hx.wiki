@@ -116,7 +116,7 @@ This responsible object is, as stated, the Controller. This means that the Contr
 
 ## Controller
 
-A useful analogy for the Controller is that it acts like a traffic cop, directing traffic (method calls) to Models and Views so they can modify themselves. It has the following responsibilities:
+In the original MVC, a Controller is mainly a View manager, with the following responsibilities:
 
 **- Creates and manages Views**
 
@@ -130,17 +130,17 @@ See the last point in the View section above.
 
 **- Passes commands to the Model**
 
-This has also been corrected. Since the Views talks directly to the Model when possible, it's not required to pass any commands through the Controller. It could be required if the Controller is the only way in the framework to send requests to the server, but that's also an implementation detail.
+This has also been corrected as of late. Since the Views talks directly to the Model when possible, it's not required to pass any commands through the Controller. It could be required if the Controller is the only way in the framework to send requests to the server, but that's also an implementation detail.
 
 Commands are further discussed in *The original MVC reports*:
 
 > A view should never know about user input, such as mouse operations and keystrokes. It should always be possible to write a method in a controller that sends messages to views which exactly reproduce any sequence of user commands.
 
-This has been confirmed by Reenskaug as implementation-specific, not a general rule. But even though the View can handle input in the browser, the last part is still a useful guideline when writing the public interface/API for the MVC objects. Do they reflect the way the user thinks about the system? And when someone wants to connect to your useful software with other software, will it be an intuitive process, or will it feel like that feature was slapped on as an afterthought?
+This has been confirmed by Reenskaug as implementation-specific, not a general rule. But even though the View can handle input in the browser, the last part is still a useful guideline when writing the public interface/API for the MVC objects. Do they reflect the way the user thinks about the system? And when someone wants to connect to your useful software with other software, will it be an intuitive process, or will it feel like a feature that was slapped on as an afterthought?
 
 **- Handles commands that applies to the entire window**
 
-Having an overarching Controller for the whole window already exists in many MVC frameworks. It's usually called a Router, and now when we allow it to be any combination of M, V and C, its usefulness increases.
+Having an overarching Controller for the whole window already exists in many MVC frameworks. It's usually called a *Router*, and now when we allow it to be any combination of M, V and C, its usefulness increases.
 
 # The User
 
