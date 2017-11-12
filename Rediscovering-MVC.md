@@ -154,7 +154,7 @@ It is a new paradigm in system architecture, designed as a complement to MVC. Qu
 
 > The MVC framework makes it possible for the user to reason about what the system is: the thinking part of the user cognitive model. But there is little in object orientation, and really nothing in MVC, that helps the developer capture doing in the code. The developer doesn't have a place where he or she can look to reason about end user behavioral requirements.
 
-As with any paradigms it cannot be understood with help of the old paradigm, so it takes some effort, but is really worth the time. It will make you a better programmer, guaranteed. The official DCI webpage at [http://fulloo.info/](http://fulloo.info/) is simple but informative, and has a thorough FAQ. Enjoy!
+As with any paradigm it cannot be understood with help of the previous one, so it takes some effort, but is really worth the time. It will make you a better programmer, guaranteed. The official DCI webpage at [http://fulloo.info/](http://fulloo.info/) is simple but informative, and has a thorough FAQ. Enjoy!
 
 # A final note
 
